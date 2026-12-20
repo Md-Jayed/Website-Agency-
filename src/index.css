@@ -99,6 +99,32 @@
   }
 }
 
+/* Soft breathing glow for the 2-hour demo badge (no flashing) */
+@keyframes demoBadgeGlow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 1px rgba(52, 211, 153, 0.28),
+      0 6px 20px -8px rgba(16, 185, 129, 0.42);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1px rgba(52, 211, 153, 0.55),
+      0 8px 28px -6px rgba(16, 185, 129, 0.68);
+  }
+}
+
+/* Gentle periodic shimmer sweep for the 2-hour demo badge */
+@keyframes demoBadgeShimmer {
+  0%,
+  55% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-20deg);
+  }
+}
+
 .hero-grid-pattern {
   background-image:
     linear-gradient(to right, rgba(52, 211, 153, 0.055) 1px, transparent 1px),
@@ -126,6 +152,15 @@
   animation: whatsappRing 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
+.demo-badge-glow {
+  animation: demoBadgeGlow 3.6s ease-in-out infinite;
+}
+
+.demo-badge-shimmer {
+  transform: translateX(-140%) skewX(-20deg);
+  animation: demoBadgeShimmer 5.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
 /* Hover lift + refined glowing green border for interactive service & pricing cards */
 .card-emerald-hover {
   transition:
@@ -151,6 +186,8 @@
   .hero-grid-pattern,
   .hero-glow-orb,
   .whatsapp-pulse-ring,
+  .demo-badge-glow,
+  .demo-badge-shimmer,
   .group:hover .cta-shine-layer,
   .group:focus-visible .cta-shine-layer {
     animation: none !important;

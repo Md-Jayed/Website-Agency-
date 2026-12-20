@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Zap } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { CONTENT } from '../data/siteContent';
 import { ActionButton } from './ActionButton';
@@ -36,7 +36,7 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="relative overflow-hidden pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28"
+      className="relative overflow-hidden pt-32 pb-16 sm:pt-40 sm:pb-24 lg:pt-44 lg:pb-28"
     >
       {/* Background: slowly drifting grid & soft animated emerald gradient glow */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
@@ -80,6 +80,41 @@ export function Hero() {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-stretch lg:gap-12">
           {/* Left Copy Column */}
           <div className="flex flex-col justify-center lg:col-span-6">
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={baseTransition(0.02)}
+              className="mb-5 flex flex-col items-start gap-2"
+            >
+              <a
+                href="#demo-offer"
+                className="demo-badge-glow group relative inline-flex items-center gap-2 overflow-hidden rounded-full border border-[#34D399]/40 bg-[#006A4E]/35 px-4 py-1.5 text-xs sm:text-sm font-medium text-[#ECFDF5] backdrop-blur-sm transition-colors hover:border-[#34D399]/70 hover:bg-[#006A4E]/50"
+              >
+                <span
+                  aria-hidden="true"
+                  className="demo-badge-shimmer pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/25 to-transparent"
+                />
+                <span
+                  aria-hidden="true"
+                  className="relative z-10 h-2 w-2 shrink-0 rounded-full bg-[#F42A41]"
+                />
+                <Zap
+                  className="relative z-10 h-3.5 w-3.5 shrink-0 text-[#34D399]"
+                  aria-hidden="true"
+                />
+                <span className="relative z-10">
+                  {lang === 'bn'
+                    ? '২ ঘণ্টায় ডেমো · মাত্র ৳৫০০'
+                    : 'Demo in 2 hours · only ৳500'}
+                </span>
+              </a>
+              <p className="pl-1 text-[11px] leading-snug text-[#8C9E94]">
+                {lang === 'bn'
+                  ? 'পেমেন্ট নিশ্চিত হওয়ার পর, কাজের সময়ের মধ্যে'
+                  : 'After payment is confirmed, within working hours.'}
+              </p>
+            </motion.div>
+
             <motion.p
               initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}

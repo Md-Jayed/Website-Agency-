@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, MessageCircle } from 'lucide-react';
+import { ArrowRight, MessageCircle, Zap } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import {
   PORTFOLIO_CATEGORIES,
@@ -230,6 +230,24 @@ export function PortfolioSection({ isPage = false }: PortfolioSectionProps) {
             {copy.emptyState}
           </p>
         )}
+
+        <Reveal
+          delay={0.1}
+          className="mt-8 flex flex-col items-center justify-center gap-3 rounded-xl border border-[#34D399]/20 bg-[#0D1210] px-5 py-4 text-center sm:flex-row sm:gap-4"
+        >
+          <p className="text-xs sm:text-sm text-[#C8D4CD]">
+            {lang === 'bn'
+              ? 'আপনার ব্যবসার জন্য ২ ঘণ্টায় নমুনা ডিজাইন দেখতে চান? মাত্র ৳৫০০'
+              : 'Want to see a sample design for your business in 2 hours? Only ৳500'}
+          </p>
+          <Link
+            to="/#demo-offer"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#34D399]/40 bg-[#006A4E]/30 px-3.5 py-1.5 text-xs font-semibold text-[#ECFDF5] hover:border-[#34D399]/70 hover:bg-[#006A4E]/50 transition-colors whitespace-nowrap shrink-0"
+          >
+            <Zap className="h-3.5 w-3.5 text-[#34D399]" aria-hidden="true" />
+            <span>{lang === 'bn' ? 'ডেমো দেখুন' : 'See demo offer'}</span>
+          </Link>
+        </Reveal>
 
         {/* Bottom Call to Action Banner */}
         <Reveal

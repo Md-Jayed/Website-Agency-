@@ -1,17 +1,49 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Zap } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { CONTENT, SITE_CONFIG } from '../data/siteContent';
 import { LogoMark } from './LogoMark';
 
-export function Navbar() {
+const DEMO_BAR_DISMISSED_KEY = 'zairnex_demo_bar_dismissed';
+
+interface NavbarProps {
+  onRequestDemo?: () => void;
+}
+
+export function Navbar({ onRequestDemo }: NavbarProps) {
   const { lang, setLang } = useLanguage();
   const copy = CONTENT[lang];
   const location = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [barVisible, setBarVisible] = useState(() => {
+    try {
+      return window.sessionStorage.getItem(DEMO_BAR_DISMISSED_KEY) !== '1';
+    } catch {
+      return true;
+    }
+  });
+
+  const handleDismissBar = () => {
+    setBarVisible(false);
+    try {
+      window.sessionStorage.setItem(DEMO_BAR_DISMISSED_KEY, '1');
+    } catch {
+      // ignore storage errors
+    }
+  };
+
+  const handleDemoRequestClick = () => {
+    onRequestDemo?.();
+    if (location.pathname === '/') {
+      const target = document.getElementById('contact');
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  };
 
   useEffect(() => {
     const onScroll = () => {
@@ -67,10 +99,50 @@ export function Navbar() {
       <header
         className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
           scrolled
-            ? 'bg-[#070A09]/85 backdrop-blur-xl border-b border-white/10 shadow-[0_12px_32px_-16px_rgba(0,0,0,0.8)]'
+            ? 'bg-[#070A09]/90 backdrop-blur-xl border-b border-white/10 shadow-[0_12px_32px_-16px_rgba(0,0,0,0.8)]'
             : 'bg-transparent border-b border-transparent'
         }`}
       >
+        {barVisible && (
+          <div className="border-b border-[#34D399]/20 bg-gradient-to-r from-[#04241A] via-[#006A4E]/90 to-[#04241A]">
+            <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2 sm:px-6 lg:px-10">
+              <div className="flex flex-1 flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-center text-xs leading-snug text-[#ECFDF5]">
+                <span className="inline-flex items-center gap-1.5 font-semibold">
+                  <span
+                    aria-hidden="true"
+                    className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#F42A41]"
+                  />
+                  <span>
+                    {lang === 'bn'
+                      ? '⚡ ২ ঘণ্টায় ডেমো · মাত্র ৳৫০০'
+                      : '⚡ Demo in 2 hours · only ৳500'}
+                  </span>
+                </span>
+                <span className="hidden text-[#A7F3D0]/85 md:inline">
+                  {lang === 'bn'
+                    ? 'পেমেন্ট নিশ্চিত হওয়ার পর, কাজের সময়ের মধ্যে'
+                    : 'After payment is confirmed, within working hours.'}
+                </span>
+                <Link
+                  to="/#contact"
+                  onClick={handleDemoRequestClick}
+                  className="inline-flex items-center gap-1 rounded-md border border-[#34D399]/40 bg-[#070A09]/45 px-2.5 py-0.5 text-[11px] font-semibold text-[#ECFDF5] hover:bg-[#10B981] hover:text-[#04160F] transition-colors whitespace-nowrap"
+                >
+                  {lang === 'bn' ? 'আমার ডেমো চাই' : 'I want my demo'}
+                </Link>
+              </div>
+              <button
+                type="button"
+                onClick={handleDismissBar}
+                aria-label={lang === 'bn' ? 'বারটি বন্ধ করুন' : 'Close announcement'}
+                className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-[#ECFDF5]/75 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
+              >
+                <X className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        )}
+
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-6 lg:px-10">
           {/* Zone 1: Brand Wordmark */}
           <Link
@@ -116,7 +188,14 @@ export function Navbar() {
           {/* Zone 3: Language toggle + single primary action */}
           <div className="flex items-center gap-3 shrink-0">
             <div className="hidden sm:block">{langToggle}</div>
-            <div className="hidden md:block">
+            <div className="hidden md:flex items-center gap-2">
+              <Link
+                to="/#demo-offer"
+                className="inline-flex items-center gap-1 rounded-lg border border-[#F42A41]/45 bg-[#F42A41]/12 px-3 py-2 text-xs font-semibold text-[#FFE4E6] hover:border-[#F42A41]/75 hover:bg-[#F42A41]/22 transition-colors whitespace-nowrap shrink-0"
+              >
+                <Zap className="h-3.5 w-3.5 text-[#34D399]" aria-hidden="true" />
+                <span>{lang === 'bn' ? 'ডেমো' : 'Demo'}</span>
+              </Link>
               <Link
                 to="/#contact"
                 className="group relative inline-flex items-center justify-center overflow-hidden rounded-lg bg-[#10B981] px-4 py-2 text-xs font-medium text-[#04160F] shadow-[0_8px_24px_-12px_rgba(16,185,129,0.65)] hover:bg-[#34D399] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#34D399]"
@@ -216,7 +295,15 @@ export function Navbar() {
                 </nav>
               </div>
 
-              <div className="pt-6 border-t border-white/10">
+              <div className="space-y-2.5 pt-6 border-t border-white/10">
+                <Link
+                  to="/#demo-offer"
+                  onClick={() => setMobileOpen(false)}
+                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-[#F42A41]/45 bg-[#F42A41]/12 px-5 py-2.5 text-sm font-semibold text-[#FFE4E6] hover:bg-[#F42A41]/22 transition-colors whitespace-nowrap"
+                >
+                  <Zap className="h-4 w-4 text-[#34D399]" aria-hidden="true" />
+                  <span>{lang === 'bn' ? '২ ঘণ্টায় ডেমো' : 'Demo in 2 hours'}</span>
+                </Link>
                 <Link
                   to="/#contact"
                   onClick={() => setMobileOpen(false)}

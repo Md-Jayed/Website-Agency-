@@ -122,10 +122,13 @@ export interface LocalizedContent {
     noObligation: string;
     nameLabel: string;
     namePlaceholder: string;
+    phoneLabel: string;
+    phonePlaceholder: string;
     emailInputLabel: string;
     emailPlaceholder: string;
     businessLabel: string;
     businessPlaceholder: string;
+    businessHelper: string;
     packageLabel: string;
     customOption: string;
     messageLabel: string;
@@ -133,8 +136,11 @@ export interface LocalizedContent {
     submitLabel: string;
     errors: {
       name: string;
+      phoneRequired: string;
+      phoneInvalid: string;
       emailInvalid: string;
       emailRequired: string;
+      businessRequired: string;
       message: string;
     };
     successTitle: (firstName: string) => string;
@@ -166,6 +172,11 @@ export const SITE_CONFIG = {
   phoneDisplay: '+880 1854-191009',
   phoneHref: '+8801854191009',
   whatsappDirectMessage: "Hi Zairnex, I'm interested in your web services.",
+  // Editable placeholders for the ৳500 "See your website first" demo offer
+  demoOfferHours: 'PLACEHOLDER_HOURS',
+  demoOfferPolicy: 'PLACEHOLDER_POLICY',
+  demoOfferPaymentNumber: '01854191009',
+  demoOfferTerms: 'PLACEHOLDER_TERMS',
   heroImage: '/src/assets/images/hero_workspace_showcase_1797759882802.jpg',
   webServiceImage: '/src/assets/images/service_web_engineering_1797759882882.jpg',
   automationServiceImage:
@@ -453,10 +464,13 @@ export const CONTENT: Record<Language, LocalizedContent> = {
       noObligation: 'Free to ask',
       nameLabel: 'Your name',
       namePlaceholder: 'Your full name',
+      phoneLabel: 'Phone / WhatsApp number',
+      phonePlaceholder: '01XXXXXXXXX',
       emailInputLabel: 'Email address',
       emailPlaceholder: 'you@example.com',
-      businessLabel: 'Business name or page link (optional)',
-      businessPlaceholder: 'Facebook page or website',
+      businessLabel: 'Your page or website link',
+      businessPlaceholder: 'facebook.com/yourpage বা yourwebsite.com',
+      businessHelper: 'Your Facebook page or current website link',
       packageLabel: 'What do you need?',
       customOption: 'Chatbot or Automation',
       messageLabel: 'Tell us a little about your work',
@@ -465,8 +479,13 @@ export const CONTENT: Record<Language, LocalizedContent> = {
       submitLabel: 'Send Message',
       errors: {
         name: 'Please write your name.',
+        phoneRequired: 'ফোন নম্বর দিন · Please enter your phone number.',
+        phoneInvalid:
+          'সঠিক নম্বর দিন, যেমন 01XXXXXXXXX · Enter a valid number like 01XXXXXXXXX.',
         emailRequired: 'Please write your email address.',
         emailInvalid: 'Please enter a valid email address.',
+        businessRequired:
+          'পেজ বা ওয়েবসাইটের লিংক দিন · Please enter your page or website link.',
         message: 'Please write a short note about what you need (at least 10 characters).',
       },
       successTitle: (firstName) => `Thanks, ${firstName}! Your message is ready.`,
@@ -772,10 +791,13 @@ export const CONTENT: Record<Language, LocalizedContent> = {
       noObligation: 'জানতে কোনো খরচ নেই',
       nameLabel: 'আপনার নাম',
       namePlaceholder: 'আপনার পুরো নাম লিখুন',
+      phoneLabel: 'ফোন / হোয়াটসঅ্যাপ নম্বর',
+      phonePlaceholder: '01XXXXXXXXX',
       emailInputLabel: 'ইমেইল',
       emailPlaceholder: 'you@example.com',
-      businessLabel: 'ব্যবসার নাম বা পেজের লিংক (না দিলেও চলবে)',
-      businessPlaceholder: 'ফেসবুক পেজ বা ওয়েবসাইট',
+      businessLabel: 'আপনার পেজ বা ওয়েবসাইটের লিংক',
+      businessPlaceholder: 'facebook.com/yourpage বা yourwebsite.com',
+      businessHelper: 'আপনার ফেসবুক পেজ বা বর্তমান ওয়েবসাইটের লিংক',
       packageLabel: 'আপনার কী দরকার?',
       customOption: 'চ্যাটবট বা অটোমেশন',
       messageLabel: 'আপনার কাজ সম্পর্কে একটু লিখুন',
@@ -784,8 +806,11 @@ export const CONTENT: Record<Language, LocalizedContent> = {
       submitLabel: 'মেসেজ পাঠান',
       errors: {
         name: 'দয়া করে আপনার নাম লিখুন।',
+        phoneRequired: 'ফোন নম্বর দিন',
+        phoneInvalid: 'সঠিক নম্বর দিন, যেমন 01XXXXXXXXX',
         emailRequired: 'দয়া করে আপনার ইমেইল লিখুন।',
         emailInvalid: 'সঠিক ইমেইল ঠিকানা লিখুন।',
+        businessRequired: 'পেজ বা ওয়েবসাইটের লিংক দিন',
         message: 'আপনার কী দরকার একটু বিস্তারিত লিখুন (অন্তত ১০টি অক্ষর)।',
       },
       successTitle: (firstName) => `ধন্যবাদ ${firstName}! আপনার মেসেজটি তৈরি আছে।`,

@@ -10,6 +10,7 @@ interface ActionButtonProps {
   className?: string;
   fullWidth?: boolean;
   ariaLabel?: string;
+  disabled?: boolean;
 }
 
 const BASE_STYLES =
@@ -32,6 +33,7 @@ export function ActionButton({
   className = '',
   fullWidth = false,
   ariaLabel,
+  disabled = false,
 }: ActionButtonProps) {
   const combined = `${BASE_STYLES} ${VARIANT_STYLES[variant]} ${fullWidth ? 'w-full' : ''} ${className}`;
 
@@ -72,8 +74,9 @@ export function ActionButton({
       type={type}
       onClick={onClick}
       aria-label={ariaLabel}
-      whileHover={{ y: -1 }}
-      whileTap={{ scale: 0.98 }}
+      disabled={disabled}
+      whileHover={disabled ? undefined : { y: -1 }}
+      whileTap={disabled ? undefined : { scale: 0.98 }}
       transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
       className={combined}
     >
