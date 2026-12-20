@@ -1,12 +1,13 @@
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
+import { DemoImage } from '../../../components/DemoImage';
 import { useLanguage } from '../../../context/LanguageContext';
+import { FASHION_PRODUCT_IMAGE_MAP } from '../../../data/demoImages';
 import {
   FASHION_CATEGORIES,
   formatTaka,
   type FashionProduct,
 } from '../fashionData';
-import { GarmentVisual } from './GarmentVisual';
 
 interface ProductCardProps {
   product: FashionProduct;
@@ -19,7 +20,7 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
   const categoryLabel =
     FASHION_CATEGORIES.find((c) => c.id === product.category)?.label[lang] ??
     product.category;
-  const primaryColor = product.colors[0];
+  const imageKey = FASHION_PRODUCT_IMAGE_MAP[product.slug] ?? 'fashionProduct1';
 
   return (
     <motion.article
@@ -37,16 +38,15 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
         to={`/demo/fashion/product/${product.slug}`}
         className="flex h-full flex-col rounded-xl bg-white border border-[#141214]/8 overflow-hidden transition-all duration-250 hover:-translate-y-1 hover:shadow-[0_16px_36px_-18px_rgba(20,18,20,0.22)] hover:border-[#9F3A5E]/35"
       >
-        {/* Garment Visual */}
+        {/* Garment Image from central demoImages.ts */}
         <div className="relative aspect-[4/5] w-full overflow-hidden">
-          <div className="h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.04]">
-            <GarmentVisual
-              kind={product.kind}
-              backdrop={product.backdrop}
-              colorHex={primaryColor.hex}
-              accentHex={product.accent}
-            />
-          </div>
+          <DemoImage
+            imageKey={imageKey}
+            alt={product.name[lang]}
+            className="h-full w-full"
+            imgClassName="transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+            placeholderClassName="from-[#F9F1F4] via-[#F2E3E8] to-[#E9D3DC]"
+          />
           {product.tag && (
             <span className="absolute top-3 left-3 text-[11px] font-medium text-[#141214] bg-white/85 px-2 py-0.5 rounded-sm backdrop-blur-xs">
               {product.tag[lang]}

@@ -2,8 +2,8 @@ import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { useLanguage } from '../../../context/LanguageContext';
+import { DemoImage } from '../../../components/DemoImage';
 import { FashionLayout } from '../components/FashionLayout';
-import { GarmentVisual } from '../components/GarmentVisual';
 import { ProductCard } from '../components/ProductCard';
 import {
   FASHION_CATEGORIES,
@@ -86,22 +86,24 @@ export function FashionHome() {
               to={`/demo/fashion/product/${FASHION_PRODUCTS[0].slug}`}
               className="aspect-[3/4] overflow-hidden rounded-2xl border border-[#141214]/10 shadow-sm hover:-translate-y-1 transition-transform duration-300"
             >
-              <GarmentVisual
-                kind={FASHION_PRODUCTS[0].kind}
-                backdrop={FASHION_PRODUCTS[0].backdrop}
-                colorHex={FASHION_PRODUCTS[0].colors[0].hex}
-                accentHex={FASHION_PRODUCTS[0].accent}
+              <DemoImage
+                imageKey="fashionHero1"
+                alt={FASHION_PRODUCTS[0].name[lang]}
+                eager
+                className="h-full w-full"
+                placeholderClassName="from-[#F9EBF0] via-[#F4DCE5] to-[#E9C9D6]"
               />
             </Link>
             <Link
               to={`/demo/fashion/product/${FASHION_PRODUCTS[1].slug}`}
               className="mt-8 aspect-[3/4] overflow-hidden rounded-2xl border border-[#141214]/10 shadow-sm hover:-translate-y-1 transition-transform duration-300"
             >
-              <GarmentVisual
-                kind={FASHION_PRODUCTS[1].kind}
-                backdrop={FASHION_PRODUCTS[1].backdrop}
-                colorHex={FASHION_PRODUCTS[1].colors[0].hex}
-                accentHex={FASHION_PRODUCTS[1].accent}
+              <DemoImage
+                imageKey="fashionHero2"
+                alt={FASHION_PRODUCTS[1].name[lang]}
+                eager
+                className="h-full w-full"
+                placeholderClassName="from-[#ECEEEF] via-[#DFE2E5] to-[#CFD4D8]"
               />
             </Link>
           </motion.div>

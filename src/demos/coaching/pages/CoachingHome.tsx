@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, BookOpen, Calendar, Clock } from 'lucide-react';
+import { DemoImage } from '../../../components/DemoImage';
 import { useLanguage } from '../../../context/LanguageContext';
 import {
   COACHING_COPY,
@@ -8,7 +9,6 @@ import {
   formatCoachingTaka,
 } from '../coachingData';
 import { CoachingLayout } from '../components/CoachingLayout';
-import { CoachingHeroVisual } from '../components/CoachingVisuals';
 
 export function CoachingHome() {
   const { lang } = useLanguage();
@@ -71,7 +71,14 @@ export function CoachingHome() {
             transition={{ duration: 0.6, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-6"
           >
-            <CoachingHeroVisual />
+            <DemoImage
+              imageKey="coachingHero"
+              alt={copy.hero.title}
+              aspectClass="aspect-[4/3]"
+              eager
+              className="w-full rounded-[2rem] border border-[#1B5E3C]/15 shadow-[0_24px_48px_-24px_rgba(27,94,60,0.28)]"
+              placeholderClassName="from-[#FFFBEB] via-[#EEF6F0] to-[#D8ECDF]"
+            />
           </motion.div>
         </div>
       </section>

@@ -1,6 +1,15 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, CheckCircle2, Mail, MessageCircle } from 'lucide-react';
+import {
+  ArrowUpRight,
+  Check,
+  CheckCircle2,
+  Clock,
+  Copy,
+  Mail,
+  MessageCircle,
+  Phone,
+} from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { CONTENT, SITE_CONFIG } from '../data/siteContent';
 import { ActionButton } from './ActionButton';
@@ -23,6 +32,57 @@ interface FormErrors {
   name?: string;
   email?: string;
   message?: string;
+}
+
+function CopyChip({ value, label }: { value: string; label: string }) {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      const textarea = document.createElement('textarea');
+      textarea.value = value;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        setCopied(true);
+        window.setTimeout(() => setCopied(false), 1800);
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={handleCopy}
+      aria-label={label}
+      className={`inline-flex shrink-0 items-center gap-1 rounded-md border px-2 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
+        copied
+          ? 'border-[#34D399]/50 bg-[#10B981]/15 text-[#34D399]'
+          : 'border-white/12 bg-white/5 text-[#C8D4CD] hover:border-[#34D399]/40 hover:text-white'
+      }`}
+    >
+      {copied ? (
+        <>
+          <Check className="h-3 w-3" aria-hidden="true" />
+          Copied
+        </>
+      ) : (
+        <>
+          <Copy className="h-3 w-3" aria-hidden="true" />
+          Copy
+        </>
+      )}
+    </button>
+  );
 }
 
 export function ContactSection({ selectedPlanId, onPlanChange }: ContactSectionProps) {
@@ -86,10 +146,14 @@ export function ContactSection({ selectedPlanId, onPlanChange }: ContactSectionP
     });
   };
 
+  const directWhatsappUrl = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
+    SITE_CONFIG.whatsappDirectMessage
+  )}`;
+
   const whatsappUrl = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
     values.name
       ? whatsappCopy.dynamicPrefill(values.name, selectedTierLabel, values.message)
-      : whatsappCopy.prefill
+      : SITE_CONFIG.whatsappDirectMessage
   )}`;
 
   const inputClasses =
@@ -116,45 +180,126 @@ export function ContactSection({ selectedPlanId, onPlanChange }: ContactSectionP
               </p>
             </div>
 
-            <div className="space-y-4 border-t border-white/10 pt-8">
-              <a
-                href={`mailto:${SITE_CONFIG.email}`}
-                className="group flex items-center justify-between rounded-xl border border-white/10 bg-[#0D1210] px-5 py-4 transition-colors hover:border-[#34D399]/40"
-              >
-                <div className="flex items-center gap-3">
-                  <Mail className="h-4 w-4 text-[#34D399]" aria-hidden="true" />
-                  <div>
-                    <p className="text-xs text-[#6E8177]">{copy.emailLabel}</p>
-                    <p className="text-sm font-medium text-[#F2F6F4]">
-                      {SITE_CONFIG.email}
+            <div className="space-y-3.5 border-t border-white/10 pt-8">
+              {/* WhatsApp Card */}
+              <div className="rounded-xl border border-white/10 bg-[#0D1210] p-5 transition-colors hover:border-[#25D366]/45">
+                <div className="flex items-start gap-3">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#25D366]/30 bg-[#25D366]/12">
+                    <MessageCircle
+                      className="h-4 w-4 text-[#25D366]"
+                      aria-hidden="true"
+                    />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-xs text-[#6E8177]">
+                      হোয়াটসঅ্যাপ · WhatsApp
                     </p>
+                    <p className="mt-0.5 text-xs text-[#9EB0A6]">
+                      সরাসরি কথা বলতে মেসেজ করুন · Message us directly
+                    </p>
+                    <div className="mt-2 flex flex-wrap items-center gap-2">
+                      <a
+                        href={directWhatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-sm font-semibold text-[#F2F6F4] hover:text-[#25D366] transition-colors tabular-nums"
+                      >
+                        {SITE_CONFIG.phoneDisplay}
+                      </a>
+                      <CopyChip
+                        value={SITE_CONFIG.phoneDisplay}
+                        label="Copy WhatsApp number"
+                      />
+                    </div>
                   </div>
                 </div>
-                <ArrowUpRight className="h-4 w-4 text-[#6E8177] group-hover:text-[#34D399] transition-colors" />
-              </a>
+                <a
+                  href={directWhatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#25D366] px-4 py-2.5 text-xs sm:text-sm font-semibold text-[#04140B] transition-colors hover:bg-[#1EBE5D]"
+                >
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  <span>WhatsApp-এ মেসেজ করুন / Message on WhatsApp</span>
+                </a>
+              </div>
 
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center justify-between rounded-xl border border-white/10 bg-[#0D1210] px-5 py-4 transition-colors hover:border-[#34D399]/40"
-              >
-                <div className="flex items-center gap-3">
-                  <MessageCircle
-                    className="h-4 w-4 text-[#34D399]"
-                    aria-hidden="true"
-                  />
-                  <div>
-                    <p className="text-xs text-[#6E8177]">{copy.whatsappLabel}</p>
-                    <p className="text-sm font-medium text-[#F2F6F4]">
-                      {copy.whatsappTitle}
+              {/* Phone Card */}
+              <div className="rounded-xl border border-white/10 bg-[#0D1210] px-5 py-4 transition-colors hover:border-[#34D399]/40">
+                <div className="flex items-start gap-3">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#34D399]/25 bg-[#10B981]/10">
+                    <Phone className="h-4 w-4 text-[#34D399]" aria-hidden="true" />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-xs text-[#6E8177]">ফোন · Phone</p>
+                    <p className="mt-0.5 text-xs text-[#9EB0A6]">
+                      ফোনে কথা বলতে চাইলে কল করুন · Prefer a quick call?
                     </p>
+                    <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <a
+                          href={`tel:${SITE_CONFIG.phoneHref}`}
+                          className="text-sm font-semibold text-[#F2F6F4] hover:text-[#34D399] transition-colors tabular-nums"
+                        >
+                          {SITE_CONFIG.phoneDisplay}
+                        </a>
+                        <CopyChip
+                          value={SITE_CONFIG.phoneDisplay}
+                          label="Copy phone number"
+                        />
+                      </div>
+                      <a
+                        href={`tel:${SITE_CONFIG.phoneHref}`}
+                        className="inline-flex items-center gap-1 text-xs font-medium text-[#34D399] hover:text-[#6EE7B7] transition-colors"
+                      >
+                        কল করুন / Call us
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    </div>
                   </div>
                 </div>
-                <ArrowUpRight className="h-4 w-4 text-[#6E8177] group-hover:text-[#34D399] transition-colors" />
-              </a>
+              </div>
 
-              <p className="pt-2 text-xs text-[#6E8177]">{copy.responseNote}</p>
+              {/* Email Card */}
+              <div className="rounded-xl border border-white/10 bg-[#0D1210] px-5 py-4 transition-colors hover:border-[#34D399]/40">
+                <div className="flex items-start gap-3">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#34D399]/25 bg-[#10B981]/10">
+                    <Mail className="h-4 w-4 text-[#34D399]" aria-hidden="true" />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-xs text-[#6E8177]">ইমেইল · Email</p>
+                    <p className="mt-0.5 text-xs text-[#9EB0A6]">
+                      কাজের বিস্তারিত লিখতে ইমেইল করুন · Send us your details
+                    </p>
+                    <div className="mt-2 flex flex-wrap items-center gap-2">
+                      <a
+                        href={`mailto:${SITE_CONFIG.email}`}
+                        className="break-all text-sm font-semibold text-[#F2F6F4] hover:text-[#34D399] transition-colors"
+                      >
+                        {SITE_CONFIG.email}
+                      </a>
+                      <CopyChip
+                        value={SITE_CONFIG.email}
+                        label="Copy email address"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Reply time note */}
+              <div className="flex items-start gap-2.5 px-1 pt-2 text-xs leading-relaxed text-[#9EB0A6]">
+                <Clock
+                  className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#34D399]"
+                  aria-hidden="true"
+                />
+                <p>
+                  <span className="text-[#C8D4CD]">
+                    কয়েক ঘণ্টার মধ্যেই আমরা উত্তর দিই।
+                  </span>{' '}
+                  <span className="text-[#6E8177]">· We reply within a few hours.</span>
+                </p>
+              </div>
             </div>
           </Reveal>
 

@@ -1,13 +1,63 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Check, Copy } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { CONTENT, SITE_CONFIG } from '../data/siteContent';
 import { LogoMark } from './LogoMark';
+
+function FooterCopyButton({ value, label }: { value: string; label: string }) {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      const textarea = document.createElement('textarea');
+      textarea.value = value;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        setCopied(true);
+        window.setTimeout(() => setCopied(false), 1800);
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={handleCopy}
+      aria-label={label}
+      className={`inline-flex shrink-0 items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-medium transition-colors cursor-pointer ${
+        copied
+          ? 'text-[#34D399]'
+          : 'text-[#6E8177] hover:text-[#F2F6F4]'
+      }`}
+    >
+      {copied ? (
+        <>
+          <Check className="h-3 w-3" aria-hidden="true" />
+          Copied
+        </>
+      ) : (
+        <Copy className="h-3 w-3" aria-hidden="true" />
+      )}
+    </button>
+  );
+}
 
 export function Footer() {
   const { lang } = useLanguage();
   const copy = CONTENT[lang];
   const whatsappUrl = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
-    copy.whatsapp.prefill
+    SITE_CONFIG.whatsappDirectMessage
   )}`;
 
   return (
@@ -51,13 +101,31 @@ export function Footer() {
                 {copy.footer.contactHeading}
               </h3>
               <ul className="mt-4 space-y-2.5">
-                <li>
+                <li className="flex flex-wrap items-center gap-1.5">
                   <a
                     href={`mailto:${SITE_CONFIG.email}`}
-                    className="text-sm text-[#8C9E94] hover:text-[#34D399] transition-colors"
+                    className="break-all text-sm text-[#8C9E94] hover:text-[#34D399] transition-colors"
                   >
                     {SITE_CONFIG.email}
                   </a>
+                  <FooterCopyButton
+                    value={SITE_CONFIG.email}
+                    label="Copy email address"
+                  />
+                </li>
+                <li className="flex flex-wrap items-center gap-1.5">
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm text-[#8C9E94] hover:text-[#34D399] transition-colors tabular-nums"
+                  >
+                    {SITE_CONFIG.phoneDisplay}
+                  </a>
+                  <FooterCopyButton
+                    value={SITE_CONFIG.phoneDisplay}
+                    label="Copy WhatsApp number"
+                  />
                 </li>
                 <li>
                   <a

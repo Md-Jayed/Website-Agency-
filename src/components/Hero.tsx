@@ -1,16 +1,16 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, Code2 } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-import { CONTENT, SITE_CONFIG } from '../data/siteContent';
+import { CONTENT } from '../data/siteContent';
 import { ActionButton } from './ActionButton';
+import { HeroAnimatedScene } from './HeroAnimatedScene';
 
 export function Hero() {
   const { lang } = useLanguage();
   const copy = CONTENT[lang].hero;
   const prefersReducedMotion = useReducedMotion();
   const [wordIndex, setWordIndex] = useState(0);
-  const [imgFailed, setImgFailed] = useState(false);
 
   useEffect(() => {
     setWordIndex(0);
@@ -158,41 +158,14 @@ export function Hero() {
             </motion.p>
           </div>
 
-          {/* Right Studio Media Column */}
+          {/* Right Animated Scene Column */}
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0, y: 20, scale: 0.985 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={baseTransition(0.26)}
             className="relative lg:col-span-6"
           >
-            <div className="relative h-full min-h-[280px] sm:min-h-[360px] lg:min-h-[420px] overflow-hidden rounded-2xl border border-white/10 bg-[#0D1210] shadow-[0_24px_64px_-24px_rgba(0,0,0,0.85)]">
-              {imgFailed ? (
-                <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#0D1210] via-[#0B1914] to-[#070A09] p-8 text-center">
-                  <Code2 className="h-10 w-10 text-[#34D399]/70" />
-                  <p className="font-display text-lg font-medium text-[#F2F6F4]">
-                    {SITE_CONFIG.brandName}
-                  </p>
-                  <p className="text-sm text-[#9EB0A6]">{copy.imageCaption}</p>
-                </div>
-              ) : (
-                <img
-                  src={SITE_CONFIG.heroImage}
-                  alt={copy.imageAlt}
-                  referrerPolicy="no-referrer"
-                  onError={() => setImgFailed(true)}
-                  className="h-full w-full object-cover object-center"
-                />
-              )}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070A09]/85 via-[#070A09]/20 to-transparent"
-              />
-              <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
-                <p className="text-xs font-medium text-[#D1DDD6]">
-                  {copy.imageCaption}
-                </p>
-              </div>
-            </div>
+            <HeroAnimatedScene />
           </motion.div>
         </div>
       </div>

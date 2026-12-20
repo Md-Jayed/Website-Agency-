@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" width="960" height="720">
+  <defs><radialGradient id="rt" cx="35%" cy="30%" r="78%"><stop offset="0%" stop-color="#FFFDF9"/><stop offset="56%" stop-color="#FFE8D6"/><stop offset="100%" stop-color="#FBD1B7"/></radialGradient></defs>
+  <rect width="960" height="720" fill="url(#rt)"/>
+  <circle cx="830" cy="110" r="150" fill="#C92A2A" fill-opacity="0.12"/>
+  <circle cx="120" cy="610" r="130" fill="#EA580C" fill-opacity="0.12"/>
+  <circle cx="480" cy="370" r="236" fill="#FFFFFF"/>
+  <circle cx="480" cy="370" r="204" fill="#FFF1E6" stroke="#F4C7A9" stroke-width="8"/>
+  <circle cx="480" cy="374" r="146" fill="#FDE68A"/>
+  <circle cx="436" cy="346" r="40" fill="#C92A2A"/>
+  <circle cx="526" cy="350" r="36" fill="#DC2626"/>
+  <circle cx="480" cy="422" r="38" fill="#EA580C"/>
+  <circle cx="478" cy="316" r="24" fill="#F59E0B"/>
+  <ellipse cx="412" cy="410" rx="28" ry="14" transform="rotate(-24 412 410)" fill="#16A34A"/>
+  <ellipse cx="552" cy="412" rx="28" ry="14" transform="rotate(28 552 412)" fill="#15803D"/>
+  <path d="M420 120C408 92 430 74 420 48" stroke="#C92A2A" stroke-opacity="0.45" stroke-width="10" stroke-linecap="round" fill="none"/>
+  <path d="M480 106C468 78 490 60 480 34" stroke="#C92A2A" stroke-opacity="0.6" stroke-width="10" stroke-linecap="round" fill="none"/>
+  <path d="M540 120C528 92 550 74 540 48" stroke="#C92A2A" stroke-opacity="0.45" stroke-width="10" stroke-linecap="round" fill="none"/>
+</svg>

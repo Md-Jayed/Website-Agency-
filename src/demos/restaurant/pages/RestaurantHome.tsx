@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, Clock, MessageCircle } from 'lucide-react';
+import { DemoImage } from '../../../components/DemoImage';
+import { RESTAURANT_DISH_IMAGE_KEYS } from '../../../data/demoImages';
 import { useLanguage } from '../../../context/LanguageContext';
 import {
   RESTAURANT_COPY,
@@ -10,10 +12,6 @@ import {
   formatRestaurantTaka,
 } from '../restaurantData';
 import { RestaurantLayout } from '../components/RestaurantLayout';
-import {
-  DishVisual,
-  RestaurantHeroVisual,
-} from '../components/RestaurantVisuals';
 
 export function RestaurantHome() {
   const { lang } = useLanguage();
@@ -84,7 +82,14 @@ export function RestaurantHome() {
             transition={{ duration: 0.6, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-6"
           >
-            <RestaurantHeroVisual />
+            <DemoImage
+              imageKey="restaurantHero"
+              alt={copy.hero.title}
+              aspectClass="aspect-[4/3]"
+              eager
+              className="w-full rounded-[2rem] border-2 border-[#C92A2A]/12 shadow-[0_24px_48px_-24px_rgba(165,30,30,0.34)]"
+              placeholderClassName="from-[#FFFDF9] via-[#FFE8D6] to-[#FBD1B7]"
+            />
           </motion.div>
         </div>
       </section>
@@ -115,16 +120,23 @@ export function RestaurantHome() {
           </div>
 
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {popularDishes.map((dish, idx) => (
+            {popularDishes.map((dish, idx) => {
+              const dishIndex = RESTAURANT_MENU.findIndex((item) => item.id === dish.id);
+              const imageKey =
+                RESTAURANT_DISH_IMAGE_KEYS[dishIndex >= 0 ? dishIndex : idx] ??
+                'restaurantDish1';
+              return (
               <motion.article
                 key={dish.id}
                 {...reveal(idx * 0.04)}
                 className="flex flex-col overflow-hidden rounded-[1.5rem] border border-[#C92A2A]/12 bg-white shadow-[0_14px_30px_-22px_rgba(43,24,16,0.28)]"
               >
-                <DishVisual
-                  category={dish.category}
-                  accent={dish.accent}
-                  bgTint={dish.bgTint}
+                <DemoImage
+                  imageKey={imageKey}
+                  alt={dish.name[lang]}
+                  aspectClass="aspect-[16/10]"
+                  className="w-full rounded-t-[1.5rem]"
+                  placeholderClassName="from-[#FFFFFF] via-[#FFF1E6] to-[#FBD1B7]"
                 />
                 <div className="flex flex-1 flex-col justify-between p-5">
                   <div>
@@ -152,7 +164,8 @@ export function RestaurantHome() {
                   </a>
                 </div>
               </motion.article>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>

@@ -10,8 +10,8 @@ import {
   Minus,
   Plus,
 } from 'lucide-react';
+import { DemoImage } from '../../components/DemoImage';
 import { useLanguage } from '../../context/LanguageContext';
-import { HoneyJarVisual } from './components/HoneyJarVisual';
 import {
   HONEY_BRAND,
   HONEY_COPY,
@@ -230,7 +230,14 @@ export function HoneyApp() {
               transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
               className="lg:col-span-6"
             >
-              <HoneyJarVisual label={selectedSize.weight[lang]} />
+              <DemoImage
+                imageKey="honeyHero"
+                alt={HONEY_BRAND.name[lang]}
+                aspectClass="aspect-[5/4]"
+                eager
+                className="rounded-3xl border border-[#2B180A]/12 shadow-[0_24px_48px_-24px_rgba(91,52,22,0.38)]"
+                placeholderClassName="from-[#FFFDF7] via-[#FBE3A0] to-[#E6B34B]"
+              />
             </motion.div>
           </div>
         </section>
@@ -367,7 +374,13 @@ export function HoneyApp() {
                   }`}
                 >
                   <div>
-                    <HoneyJarVisual compact label={size.weight[lang]} />
+                    <DemoImage
+                      imageKey={size.id === '500g' ? 'honeyJar500g' : 'honeyJar1kg'}
+                      alt={`${HONEY_BRAND.name[lang]} ${size.weight[lang]}`}
+                      aspectClass="aspect-[5/4]"
+                      className="rounded-2xl border border-[#2B180A]/10"
+                      placeholderClassName="from-[#FFFDF7] via-[#FDE9B4] to-[#EAB855]"
+                    />
                     <div className="mt-5 flex items-start justify-between gap-3">
                       <div>
                         <h3 className={`${serifClass} text-2xl font-semibold text-[#2B180A]`}>

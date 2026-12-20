@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" width="960" height="720">
+  <defs>
+    <radialGradient id="gy" cx="70%" cy="28%" r="75%">
+      <stop offset="0%" stop-color="#FF5A1F" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#171A20"/>
+      <stop offset="100%" stop-color="#0E1013"/>
+    </radialGradient>
+  </defs>
+  <rect width="960" height="720" fill="url(#gy)"/>
+  <g stroke="#FF5A1F" stroke-opacity="0.18" stroke-width="3">
+    <line x1="-60" y1="620" x2="580" y2="-40"/>
+    <line x1="180" y1="760" x2="860" y2="60"/>
+    <line x1="420" y1="780" x2="1040" y2="140"/>
+  </g>
+  <rect x="120" y="338" width="720" height="44" rx="22" fill="#D4D8E0"/>
+  <rect x="176" y="160" width="62" height="400" rx="14" fill="#1F242D" stroke="#FF5A1F" stroke-width="10"/>
+  <rect x="252" y="206" width="52" height="308" rx="12" fill="#FF5A1F"/>
+  <rect x="318" y="256" width="38" height="208" rx="10" fill="#2B313E"/>
+  <rect x="604" y="256" width="38" height="208" rx="10" fill="#2B313E"/>
+  <rect x="656" y="206" width="52" height="308" rx="12" fill="#FF5A1F"/>
+  <rect x="722" y="160" width="62" height="400" rx="14" fill="#1F242D" stroke="#FF5A1F" stroke-width="10"/>
+  <rect x="380" y="332" width="44" height="56" rx="6" fill="#FF5A1F"/>
+  <rect x="536" y="332" width="44" height="56" rx="6" fill="#FF5A1F"/>
+</svg>

@@ -11,6 +11,8 @@ import {
   Smile,
   Stethoscope,
 } from 'lucide-react';
+import { DemoImage } from '../../../components/DemoImage';
+import { CLINIC_DOCTOR_IMAGE_MAP } from '../../../data/demoImages';
 import { useLanguage } from '../../../context/LanguageContext';
 import {
   CLINIC_COPY,
@@ -19,7 +21,6 @@ import {
   formatClinicTaka,
 } from '../clinicData';
 import { ClinicLayout } from '../components/ClinicLayout';
-import { ClinicHeroVisual, DoctorAvatar } from '../components/ClinicVisuals';
 
 const SERVICE_ICONS: Record<string, typeof Stethoscope> = {
   general: Stethoscope,
@@ -91,7 +92,14 @@ export function ClinicHome() {
             transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-6"
           >
-            <ClinicHeroVisual />
+            <DemoImage
+              imageKey="clinicHero"
+              alt={copy.hero.title}
+              aspectClass="aspect-[4/3]"
+              eager
+              className="w-full rounded-3xl border border-[#1463C9]/15 shadow-[0_24px_48px_-24px_rgba(20,99,201,0.28)]"
+              placeholderClassName="from-[#FFFFFF] via-[#E7F2FD] to-[#CFE4FA]"
+            />
           </motion.div>
         </div>
       </section>
@@ -224,7 +232,13 @@ export function ClinicHome() {
                 {...reveal(idx * 0.05)}
                 className="flex flex-col overflow-hidden rounded-2xl border border-[#0F2942]/10 bg-white"
               >
-                <DoctorAvatar initials={doctor.initials} tint={doctor.tint} />
+                <DemoImage
+                  imageKey={CLINIC_DOCTOR_IMAGE_MAP[doctor.id] ?? 'clinicDoctor1'}
+                  alt={doctor.name[lang]}
+                  aspectClass="aspect-[4/3]"
+                  className="w-full border-b border-[#0F2942]/8"
+                  placeholderClassName="from-[#FFFFFF] via-[#EEF5FD] to-[#CFE4FA]"
+                />
                 <div className="flex flex-1 flex-col justify-between p-5">
                   <div>
                     <h3 className="text-lg font-bold text-[#0F2942]">

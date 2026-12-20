@@ -160,9 +160,12 @@ export interface LocalizedContent {
 
 export const SITE_CONFIG = {
   brandName: 'Zairnex',
-  email: 'hello@zairnex.com',
-  // Real WhatsApp number (country code + number, digits only)
+  email: 'jayedmd112233@gmail.com',
+  // Real WhatsApp / Phone number
   whatsappNumber: '8801854191009',
+  phoneDisplay: '+880 1854-191009',
+  phoneHref: '+8801854191009',
+  whatsappDirectMessage: "Hi Zairnex, I'm interested in your web services.",
   heroImage: '/src/assets/images/hero_workspace_showcase_1797759882802.jpg',
   webServiceImage: '/src/assets/images/service_web_engineering_1797759882882.jpg',
   automationServiceImage:

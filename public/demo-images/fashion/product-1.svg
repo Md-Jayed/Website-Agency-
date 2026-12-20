@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 900" width="800" height="900">
+  <defs>
+    <radialGradient id="fbg" cx="30%" cy="22%" r="82%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.85"/>
+      <stop offset="55%" stop-color="#F7E5EC"/>
+      <stop offset="100%" stop-color="#9F3A5E" stop-opacity="0.22"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="900" fill="url(#fbg)"/>
+  <rect x="64" y="64" width="672" height="772" rx="12" fill="none" stroke="#9F3A5E" stroke-opacity="0.16" stroke-width="3"/>
+  <g><path d="M235 120C310 86 490 86 565 120L610 740H190Z" fill="#D98CA6"/><path d="M235 120L565 440V740H190Z" fill="#9F3A5E" fill-opacity="0.22"/><rect x="190" y="655" width="420" height="85" fill="#9F3A5E" fill-opacity="0.72"/><path d="M250 160L578 510" stroke="#9F3A5E" stroke-opacity="0.55" stroke-width="18"/></g>
+</svg>

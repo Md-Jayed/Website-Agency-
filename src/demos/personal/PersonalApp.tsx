@@ -12,6 +12,8 @@ import {
   Menu,
   X,
 } from 'lucide-react';
+import { DemoImage } from '../../components/DemoImage';
+import { PERSONAL_WORK_IMAGE_MAP } from '../../data/demoImages';
 import { useLanguage } from '../../context/LanguageContext';
 import {
   PERSONAL_BRAND,
@@ -23,10 +25,6 @@ import {
   PERSONAL_TESTIMONIALS,
   formatPersonalTaka,
 } from './personalData';
-import {
-  PersonalAvatarVisual,
-  SampleWorkVisual,
-} from './components/PersonalVisuals';
 
 export function PersonalApp() {
   const { lang, setLang } = useLanguage();
@@ -347,7 +345,19 @@ export function PersonalApp() {
               transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
               className="lg:col-span-5"
             >
-              <PersonalAvatarVisual />
+              <div className="relative mx-auto w-full max-w-[390px]">
+                <DemoImage
+                  imageKey="personalAvatar"
+                  alt={PERSONAL_BRAND.name[lang]}
+                  aspectClass="aspect-[4/5]"
+                  eager
+                  className="w-full rounded-[2.25rem] border border-[#6D28D9]/15 shadow-[0_24px_48px_-24px_rgba(109,40,217,0.28)]"
+                  placeholderClassName="from-[#FFFFFF] via-[#EDE9FE] to-[#DDD6FE]"
+                />
+                <span className="absolute bottom-5 right-5 rounded-full bg-white/90 px-3.5 py-1 text-xs font-bold tracking-wide text-[#5B21B6] shadow-sm">
+                  {lang === 'bn' ? 'নমুনা অবতার' : 'Sample Avatar'}
+                </span>
+              </div>
             </motion.div>
           </div>
         </section>
@@ -559,7 +569,13 @@ export function PersonalApp() {
                   {...reveal(idx * 0.05)}
                   className="flex flex-col overflow-hidden rounded-3xl border border-[#6D28D9]/12 bg-white"
                 >
-                  <SampleWorkVisual visualType={item.visualType} />
+                  <DemoImage
+                    imageKey={PERSONAL_WORK_IMAGE_MAP[item.id] ?? 'personalWork1'}
+                    alt={item.title[lang]}
+                    aspectClass="aspect-[16/10]"
+                    className="w-full border-b border-[#6D28D9]/10"
+                    placeholderClassName="from-[#F5F3FF] via-[#EDE9FE] to-[#E0E7FF]"
+                  />
                   <div className="flex flex-1 flex-col justify-between p-6">
                     <div>
                       <span className="text-xs font-bold uppercase tracking-wider text-[#6D28D9]">

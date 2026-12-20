@@ -3,7 +3,8 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, Check } from 'lucide-react';
 import { useLanguage } from '../../../context/LanguageContext';
 import { GymLayout } from '../components/GymLayout';
-import { GymHeroVisual, TrainerAvatar } from '../components/GymVisuals';
+import { DemoImage } from '../../../components/DemoImage';
+import { GYM_TRAINER_IMAGE_KEYS } from '../../../data/demoImages';
 import {
   GYM_CLASSES,
   GYM_COPY,
@@ -86,7 +87,14 @@ export function GymHome() {
             transition={{ duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-6"
           >
-            <GymHeroVisual />
+            <DemoImage
+              imageKey="gymHero"
+              alt={copy.hero.title}
+              aspectClass="aspect-[4/3] sm:aspect-[5/4]"
+              eager
+              className="rounded-2xl border border-white/10 shadow-[0_24px_56px_-22px_rgba(0,0,0,0.85)]"
+              placeholderClassName="from-[#232832] via-[#171A20] to-[#0E1013]"
+            />
           </motion.div>
         </div>
       </section>
@@ -274,12 +282,18 @@ export function GymHome() {
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {GYM_TRAINERS.map((trainer) => (
+          {GYM_TRAINERS.map((trainer, idx) => (
             <div
               key={trainer.id}
               className="overflow-hidden rounded-xl border border-white/10 bg-[#171A20]"
             >
-              <TrainerAvatar initials={trainer.initials} accent={trainer.accent} />
+              <DemoImage
+                imageKey={GYM_TRAINER_IMAGE_KEYS[idx % GYM_TRAINER_IMAGE_KEYS.length]}
+                alt={trainer.name[lang]}
+                aspectClass="aspect-[4/3]"
+                className="w-full border-b border-white/8"
+                placeholderClassName="from-[#232832] via-[#171A20] to-[#111318]"
+              />
               <div className="p-5">
                 <h3 className="text-base font-semibold text-white">
                   {trainer.name[lang]}

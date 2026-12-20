@@ -3,8 +3,9 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, Check, Minus, Plus, ShoppingBag } from 'lucide-react';
 import { useLanguage } from '../../../context/LanguageContext';
 import { useFashionCart } from '../FashionCartContext';
+import { DemoImage } from '../../../components/DemoImage';
+import { FASHION_PRODUCT_IMAGE_MAP } from '../../../data/demoImages';
 import { FashionLayout } from '../components/FashionLayout';
-import { GarmentVisual } from '../components/GarmentVisual';
 import { ProductCard } from '../components/ProductCard';
 import {
   FASHION_CATEGORIES,
@@ -106,12 +107,19 @@ export function FashionProduct() {
           {/* Gallery */}
           <div className="lg:col-span-6">
             <div className="aspect-[4/5] w-full overflow-hidden rounded-2xl border border-[#141214]/10 bg-white">
-              <GarmentVisual
-                kind={product.kind}
-                backdrop={product.backdrop}
-                colorHex={activeColor.hex}
-                accentHex={product.accent}
-                view={GALLERY_VIEWS[viewIndex]}
+              <DemoImage
+                imageKey={FASHION_PRODUCT_IMAGE_MAP[product.slug] ?? 'fashionProduct1'}
+                alt={product.name[lang]}
+                eager
+                className="h-full w-full"
+                imgClassName={
+                  viewIndex === 1
+                    ? 'scale-125'
+                    : viewIndex === 2
+                    ? 'scale-110 -translate-y-2'
+                    : ''
+                }
+                placeholderClassName="from-[#F9F1F4] via-[#F2E3E8] to-[#E9D3DC]"
               />
             </div>
 
@@ -128,12 +136,18 @@ export function FashionProduct() {
                       : 'border-transparent hover:border-[#9F3A5E]/40'
                   }`}
                 >
-                  <GarmentVisual
-                    kind={product.kind}
-                    backdrop={product.backdrop}
-                    colorHex={activeColor.hex}
-                    accentHex={product.accent}
-                    view={view}
+                  <DemoImage
+                    imageKey={FASHION_PRODUCT_IMAGE_MAP[product.slug] ?? 'fashionProduct1'}
+                    alt={`${product.name[lang]} view ${idx + 1}`}
+                    className="h-full w-full"
+                    imgClassName={
+                      idx === 1
+                        ? 'scale-150'
+                        : idx === 2
+                        ? 'scale-115 -translate-y-1'
+                        : ''
+                    }
+                    placeholderClassName="from-[#F9F1F4] via-[#F2E3E8] to-[#E9D3DC]"
                   />
                 </button>
               ))}

@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Info } from 'lucide-react';
+import { DemoImage } from '../../../components/DemoImage';
+import { AGENCY_WORK_IMAGE_MAP } from '../../../data/demoImages';
 import { useLanguage } from '../../../context/LanguageContext';
 import {
   AGENCY_COPY,
@@ -9,7 +11,6 @@ import {
   type AgencyWorkCategory,
 } from '../agencyData';
 import { AgencyLayout } from '../components/AgencyLayout';
-import { AgencyProjectVisual } from '../components/AgencyVisuals';
 
 export function AgencyWork() {
   const { lang } = useLanguage();
@@ -94,7 +95,13 @@ export function AgencyWork() {
                   transition={{ duration: 0.3 }}
                   className="flex flex-col overflow-hidden rounded-2xl border border-[#0B172A]/10 bg-white"
                 >
-                  <AgencyProjectVisual project={project} />
+                  <DemoImage
+                    imageKey={AGENCY_WORK_IMAGE_MAP[project.id] ?? 'agencyWork1'}
+                    alt={project.title[lang]}
+                    aspectClass="aspect-[16/10]"
+                    className="w-full border-b border-[#0B172A]/8"
+                    placeholderClassName="from-[#173252] via-[#0E2038] to-[#0B172A]"
+                  />
                   <div className="flex flex-1 flex-col justify-between p-6">
                     <div>
                       <div className="flex items-center justify-between text-xs text-[#64748B]">

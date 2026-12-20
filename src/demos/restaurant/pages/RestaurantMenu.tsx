@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Info, MessageCircle } from 'lucide-react';
+import { DemoImage } from '../../../components/DemoImage';
+import { RESTAURANT_DISH_IMAGE_KEYS } from '../../../data/demoImages';
 import { useLanguage } from '../../../context/LanguageContext';
 import {
   MENU_CATEGORIES,
@@ -11,7 +13,6 @@ import {
   type MenuCategoryId,
 } from '../restaurantData';
 import { RestaurantLayout } from '../components/RestaurantLayout';
-import { DishVisual } from '../components/RestaurantVisuals';
 
 export function RestaurantMenu() {
   const { lang } = useLanguage();
@@ -105,7 +106,12 @@ export function RestaurantMenu() {
                 </div>
 
                 <div className="mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                  {items.map((item, idx) => (
+                  {items.map((item, idx) => {
+                    const globalIdx = RESTAURANT_MENU.findIndex((m) => m.id === item.id);
+                    const imageKey =
+                      RESTAURANT_DISH_IMAGE_KEYS[globalIdx >= 0 ? globalIdx : idx] ??
+                      'restaurantDish1';
+                    return (
                     <motion.article
                       key={item.id}
                       initial={reduced ? undefined : { opacity: 0, y: 14 }}
@@ -117,10 +123,12 @@ export function RestaurantMenu() {
                       className="flex flex-col overflow-hidden rounded-[1.5rem] border border-[#C92A2A]/12 bg-white shadow-[0_14px_28px_-22px_rgba(43,24,16,0.28)]"
                     >
                       <div className="relative">
-                        <DishVisual
-                          category={item.category}
-                          accent={item.accent}
-                          bgTint={item.bgTint}
+                        <DemoImage
+                          imageKey={imageKey}
+                          alt={item.name[lang]}
+                          aspectClass="aspect-[16/10]"
+                          className="w-full rounded-t-[1.5rem]"
+                          placeholderClassName="from-[#FFFFFF] via-[#FFF1E6] to-[#FBD1B7]"
                         />
                         {item.popular && (
                           <span className="absolute top-3 right-3 rounded-full bg-[#C92A2A] px-3 py-1 text-xs font-extrabold text-white shadow-sm">
@@ -155,7 +163,8 @@ export function RestaurantMenu() {
                         </a>
                       </div>
                     </motion.article>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
             );

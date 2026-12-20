@@ -1,9 +1,10 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { Award, Info } from 'lucide-react';
+import { DemoImage } from '../../../components/DemoImage';
+import { COACHING_TEACHER_IMAGE_MAP } from '../../../data/demoImages';
 import { useLanguage } from '../../../context/LanguageContext';
 import { COACHING_COPY, COACHING_TEACHERS } from '../coachingData';
 import { CoachingLayout } from '../components/CoachingLayout';
-import { TeacherAvatar } from '../components/CoachingVisuals';
 
 export function CoachingTeachers() {
   const { lang } = useLanguage();
@@ -42,7 +43,13 @@ export function CoachingTeachers() {
                 }}
                 className="overflow-hidden rounded-3xl border border-[#1B5E3C]/12 bg-white shadow-[0_14px_30px_-24px_rgba(27,94,60,0.28)]"
               >
-                <TeacherAvatar initials={teacher.initials} tint={teacher.tint} />
+                <DemoImage
+                  imageKey={COACHING_TEACHER_IMAGE_MAP[teacher.id] ?? 'coachingTeacher1'}
+                  alt={teacher.name[lang]}
+                  aspectClass="aspect-[4/3]"
+                  className="w-full border-b border-[#1B5E3C]/10"
+                  placeholderClassName="from-[#FFFDF5] via-[#EEF6F0] to-[#D8ECDF]"
+                />
                 <div className="p-6">
                   <h2 className="text-xl font-bold text-[#14261C]">
                     {teacher.name[lang]}

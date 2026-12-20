@@ -1,402 +1,123 @@
+import { PORTFOLIO_IMAGE_KEYS } from '../data/demoImages';
 import type { DemoThemeKey } from '../data/portfolioData';
+import { DemoImage } from './DemoImage';
 
 interface DemoPreviewProps {
   theme: DemoThemeKey;
+  alt?: string;
+  badgeText?: string;
   className?: string;
 }
 
-interface PaletteSpec {
-  windowBar: string;
-  dotColor: string;
-  addressBar: string;
-  canvas: string;
-  navBar: string;
-  primary: string;
-  secondary: string;
-  surface: string;
-  ink: string;
-  inkMuted: string;
-}
-
-const PALETTES: Record<DemoThemeKey, PaletteSpec> = {
-  // Gold and brown
+const CHROME_BARS: Record<
+  DemoThemeKey,
+  { windowBar: string; dotColor: string; addressBar: string; placeholder: string }
+> = {
   honey: {
     windowBar: '#24150A',
-    dotColor: 'rgba(245, 196, 81, 0.45)',
-    addressBar: 'rgba(255, 244, 214, 0.1)',
-    canvas: '#FFF8E8',
-    navBar: '#2F1B0D',
-    primary: '#D99414',
-    secondary: '#5B3416',
-    surface: '#F6E6BF',
-    ink: '#3A210D',
-    inkMuted: 'rgba(58, 33, 13, 0.28)',
+    dotColor: 'rgba(245, 196, 81, 0.55)',
+    addressBar: 'rgba(255, 244, 214, 0.14)',
+    placeholder: 'from-[#FFF8E8] via-[#FCE6A4] to-[#E8B852]',
   },
-  // Black and soft pink
   fashion: {
     windowBar: '#121013',
-    dotColor: 'rgba(244, 184, 204, 0.5)',
-    addressBar: 'rgba(255, 255, 255, 0.08)',
-    canvas: '#161317',
-    navBar: '#0D0B0E',
-    primary: '#F3B6CA',
-    secondary: '#2A2229',
-    surface: '#241C23',
-    ink: '#FCEBF1',
-    inkMuted: 'rgba(252, 235, 241, 0.26)',
+    dotColor: 'rgba(244, 184, 204, 0.55)',
+    addressBar: 'rgba(255, 255, 255, 0.1)',
+    placeholder: 'from-[#2A2229] via-[#1C171C] to-[#121013]',
   },
-  // Dark with orange
   gym: {
     windowBar: '#0D0F12',
-    dotColor: 'rgba(249, 115, 22, 0.55)',
-    addressBar: 'rgba(255, 255, 255, 0.08)',
-    canvas: '#13161B',
-    navBar: '#0E1014',
-    primary: '#F97316',
-    secondary: '#232832',
-    surface: '#1C212A',
-    ink: '#F3F4F6',
-    inkMuted: 'rgba(243, 244, 246, 0.25)',
+    dotColor: 'rgba(249, 115, 22, 0.6)',
+    addressBar: 'rgba(255, 255, 255, 0.1)',
+    placeholder: 'from-[#232832] via-[#171A20] to-[#0E1013]',
   },
-  // Blue and white
   clinic: {
     windowBar: '#E8F1FC',
-    dotColor: 'rgba(29, 111, 214, 0.35)',
-    addressBar: 'rgba(29, 111, 214, 0.09)',
-    canvas: '#FFFFFF',
-    navBar: '#F3F8FF',
-    primary: '#1D6FD6',
-    secondary: '#DCEBFC',
-    surface: '#EFF6FF',
-    ink: '#0F2B4D',
-    inkMuted: 'rgba(15, 43, 77, 0.2)',
+    dotColor: 'rgba(29, 111, 214, 0.45)',
+    addressBar: 'rgba(29, 111, 214, 0.11)',
+    placeholder: 'from-[#F1F7FE] via-[#E1EEFD] to-[#CFE4FA]',
   },
-  // Navy and teal
   agency: {
     windowBar: '#081424',
-    dotColor: 'rgba(20, 184, 166, 0.55)',
-    addressBar: 'rgba(255, 255, 255, 0.08)',
-    canvas: '#0C1E35',
-    navBar: '#091729',
-    primary: '#14B8A6',
-    secondary: '#173252',
-    surface: '#122944',
-    ink: '#E6F4F8',
-    inkMuted: 'rgba(230, 244, 248, 0.26)',
+    dotColor: 'rgba(20, 184, 166, 0.6)',
+    addressBar: 'rgba(255, 255, 255, 0.1)',
+    placeholder: 'from-[#173252] via-[#0E2038] to-[#0B172A]',
   },
-  // Warm red and cream
   restaurant: {
     windowBar: '#3D1512',
-    dotColor: 'rgba(250, 241, 228, 0.45)',
-    addressBar: 'rgba(250, 241, 228, 0.12)',
-    canvas: '#FAF1E4',
-    navBar: '#9E2A22',
-    primary: '#B93025',
-    secondary: '#E8D5BC',
-    surface: '#F2E4CE',
-    ink: '#3C1B17',
-    inkMuted: 'rgba(60, 27, 23, 0.25)',
+    dotColor: 'rgba(250, 241, 228, 0.5)',
+    addressBar: 'rgba(250, 241, 228, 0.14)',
+    placeholder: 'from-[#FFF1E6] via-[#FFE0C9] to-[#F4B9A5]',
   },
-  // Purple and white
   personal: {
     windowBar: '#F0EBFA',
-    dotColor: 'rgba(109, 40, 217, 0.35)',
-    addressBar: 'rgba(109, 40, 217, 0.09)',
-    canvas: '#FFFFFF',
-    navBar: '#FAF7FF',
-    primary: '#6D28D9',
-    secondary: '#EDE6FA',
-    surface: '#F4F0FC',
-    ink: '#241447',
-    inkMuted: 'rgba(36, 20, 71, 0.22)',
+    dotColor: 'rgba(109, 40, 217, 0.45)',
+    addressBar: 'rgba(109, 40, 217, 0.1)',
+    placeholder: 'from-[#F9F7FF] via-[#EDE9FE] to-[#DDD6FE]',
   },
-  // Green and yellow
   coaching: {
     windowBar: '#0F3620',
-    dotColor: 'rgba(250, 204, 21, 0.55)',
-    addressBar: 'rgba(255, 255, 255, 0.11)',
-    canvas: '#F6FBF7',
-    navBar: '#14532D',
-    primary: '#15803D',
-    secondary: '#FACC15',
-    surface: '#E4F3E8',
-    ink: '#0F2E1A',
-    inkMuted: 'rgba(15, 46, 26, 0.24)',
+    dotColor: 'rgba(250, 204, 21, 0.6)',
+    addressBar: 'rgba(255, 255, 255, 0.12)',
+    placeholder: 'from-[#EEF6F0] via-[#DCEEE2] to-[#C8E4D2]',
   },
 };
 
 /**
- * Stylized browser-window mockup rendered strictly with CSS blocks/SVG geometry.
- * No real photos, brand logos, or fake client names.
+ * Browser-window frame preview powered strictly by src/data/demoImages.ts.
+ * Optional badge renders cleanly on top of the image inside the frame.
  */
-export function DemoPreview({ theme, className = '' }: DemoPreviewProps) {
-  const p = PALETTES[theme];
+export function DemoPreview({
+  theme,
+  alt = '',
+  badgeText,
+  className = '',
+}: DemoPreviewProps) {
+  const c = CHROME_BARS[theme];
 
   return (
     <div
       className={`relative flex h-full w-full flex-col overflow-hidden select-none ${className}`}
-      style={{ backgroundColor: p.canvas }}
-      aria-hidden="true"
     >
       {/* Browser chrome top bar */}
       <div
         className="flex h-5 shrink-0 items-center gap-2 px-2.5"
-        style={{ backgroundColor: p.windowBar }}
+        style={{ backgroundColor: c.windowBar }}
+        aria-hidden="true"
       >
         <div className="flex items-center gap-1">
           <span
             className="h-1.5 w-1.5 rounded-full"
-            style={{ backgroundColor: p.dotColor }}
+            style={{ backgroundColor: c.dotColor }}
           />
           <span
             className="h-1.5 w-1.5 rounded-full"
-            style={{ backgroundColor: p.dotColor, opacity: 0.7 }}
+            style={{ backgroundColor: c.dotColor, opacity: 0.7 }}
           />
           <span
             className="h-1.5 w-1.5 rounded-full"
-            style={{ backgroundColor: p.dotColor, opacity: 0.5 }}
+            style={{ backgroundColor: c.dotColor, opacity: 0.48 }}
           />
         </div>
         <div
           className="h-2 flex-1 max-w-[58%] rounded-full"
-          style={{ backgroundColor: p.addressBar }}
+          style={{ backgroundColor: c.addressBar }}
         />
       </div>
 
-      {/* Mini page nav */}
-      <div
-        className="flex h-5 shrink-0 items-center justify-between px-3"
-        style={{ backgroundColor: p.navBar }}
-      >
-        <span
-          className="h-1.5 w-8 rounded-full"
-          style={{
-            backgroundColor:
-              theme === 'honey' || theme === 'restaurant' || theme === 'coaching'
-                ? '#FFFFFF'
-                : p.primary,
-            opacity: 0.85,
-          }}
+      {/* Preview image inside the browser frame */}
+      <div className="relative flex-1 overflow-hidden">
+        <DemoImage
+          imageKey={PORTFOLIO_IMAGE_KEYS[theme]}
+          alt={alt}
+          className="h-full w-full"
+          placeholderClassName={c.placeholder}
         />
-        <div className="flex items-center gap-1.5">
-          <span
-            className="h-1 w-4 rounded-full"
-            style={{
-              backgroundColor:
-                theme === 'honey' || theme === 'restaurant' || theme === 'coaching'
-                  ? 'rgba(255,255,255,0.55)'
-                  : p.inkMuted,
-            }}
-          />
-          <span
-            className="h-1 w-4 rounded-full"
-            style={{
-              backgroundColor:
-                theme === 'honey' || theme === 'restaurant' || theme === 'coaching'
-                  ? 'rgba(255,255,255,0.55)'
-                  : p.inkMuted,
-            }}
-          />
-          <span
-            className="h-2 w-5 rounded-sm"
-            style={{
-              backgroundColor: theme === 'coaching' ? p.secondary : p.primary,
-            }}
-          />
-        </div>
-      </div>
 
-      {/* Unique industry layout skeleton */}
-      <div className="flex flex-1 flex-col justify-between p-3 gap-2">
-        {theme === 'honey' && (
-          <>
-            <div className="grid flex-1 grid-cols-12 items-center gap-2">
-              <div className="col-span-7 flex flex-col gap-1.5">
-                <div className="h-2 w-10 rounded-full" style={{ backgroundColor: p.primary, opacity: 0.7 }} />
-                <div className="h-2.5 w-full rounded-sm" style={{ backgroundColor: p.ink }} />
-                <div className="h-2.5 w-4/5 rounded-sm" style={{ backgroundColor: p.ink, opacity: 0.8 }} />
-                <div className="h-1.5 w-5/6 rounded-sm mt-0.5" style={{ backgroundColor: p.inkMuted }} />
-                <div className="mt-1 h-4 w-16 rounded-md" style={{ backgroundColor: p.primary }} />
-              </div>
-              <div className="col-span-5 flex h-full items-center justify-center rounded-lg" style={{ backgroundColor: p.surface }}>
-                <div className="relative h-12 w-9 rounded-lg border-2" style={{ borderColor: p.secondary, backgroundColor: p.primary }}>
-                  <div className="absolute -top-1.5 inset-x-1 h-2 rounded-sm" style={{ backgroundColor: p.secondary }} />
-                </div>
-              </div>
-            </div>
-            <div className="grid grid-cols-3 gap-1.5">
-              <div className="h-5 rounded-md" style={{ backgroundColor: p.surface }} />
-              <div className="h-5 rounded-md" style={{ backgroundColor: p.surface }} />
-              <div className="h-5 rounded-md" style={{ backgroundColor: p.secondary, opacity: 0.9 }} />
-            </div>
-          </>
-        )}
-
-        {theme === 'fashion' && (
-          <>
-            <div className="flex flex-1 flex-col justify-center rounded-lg p-2.5" style={{ backgroundColor: p.surface }}>
-              <div className="h-1.5 w-9 rounded-full" style={{ backgroundColor: p.primary }} />
-              <div className="mt-1.5 h-2.5 w-3/4 rounded-sm" style={{ backgroundColor: p.ink }} />
-              <div className="mt-1 h-1.5 w-1/2 rounded-sm" style={{ backgroundColor: p.inkMuted }} />
-              <div className="mt-2 h-3.5 w-14 rounded-sm" style={{ backgroundColor: p.primary }} />
-            </div>
-            <div className="grid grid-cols-3 gap-1.5">
-              {[0, 1, 2].map((i) => (
-                <div key={i} className="flex flex-col gap-1">
-                  <div className="h-9 rounded-md" style={{ backgroundColor: i === 1 ? p.primary : p.secondary, opacity: i === 1 ? 0.38 : 1 }} />
-                  <div className="h-1 w-3/4 rounded-full" style={{ backgroundColor: p.inkMuted }} />
-                </div>
-              ))}
-            </div>
-          </>
-        )}
-
-        {theme === 'gym' && (
-          <>
-            <div className="flex flex-1 items-center gap-2">
-              <div className="flex-1 flex flex-col gap-1.5">
-                <div className="h-2.5 w-11/12 rounded-sm" style={{ backgroundColor: p.ink }} />
-                <div className="h-2.5 w-2/3 rounded-sm" style={{ backgroundColor: p.primary }} />
-                <div className="h-1.5 w-4/5 rounded-sm mt-0.5" style={{ backgroundColor: p.inkMuted }} />
-                <div className="mt-1 h-4 w-16 rounded-sm" style={{ backgroundColor: p.primary }} />
-              </div>
-              <div className="h-16 w-16 shrink-0 rounded-lg border" style={{ backgroundColor: p.surface, borderColor: 'rgba(249,115,22,0.35)' }}>
-                <div className="flex h-full items-center justify-center gap-1">
-                  <div className="h-7 w-2 rounded-sm" style={{ backgroundColor: p.primary }} />
-                  <div className="h-1.5 w-6 rounded-sm" style={{ backgroundColor: p.inkMuted }} />
-                  <div className="h-7 w-2 rounded-sm" style={{ backgroundColor: p.primary }} />
-                </div>
-              </div>
-            </div>
-            <div className="grid grid-cols-3 gap-1.5">
-              {[0, 1, 2].map((i) => (
-                <div key={i} className="h-6 rounded-sm border" style={{ backgroundColor: p.surface, borderColor: i === 1 ? p.primary : 'rgba(255,255,255,0.08)' }} />
-              ))}
-            </div>
-          </>
-        )}
-
-        {theme === 'clinic' && (
-          <>
-            <div className="grid flex-1 grid-cols-12 items-center gap-2">
-              <div className="col-span-7 flex flex-col gap-1.5">
-                <div className="h-2.5 w-full rounded-sm" style={{ backgroundColor: p.ink }} />
-                <div className="h-2 w-3/4 rounded-sm" style={{ backgroundColor: p.ink, opacity: 0.7 }} />
-                <div className="h-1.5 w-5/6 rounded-sm" style={{ backgroundColor: p.inkMuted }} />
-                <div className="mt-1 h-4 w-16 rounded-md" style={{ backgroundColor: p.primary }} />
-              </div>
-              <div className="col-span-5 flex h-full items-center justify-center rounded-lg" style={{ backgroundColor: p.secondary }}>
-                <div className="relative h-9 w-9 rounded-full bg-white flex items-center justify-center shadow-xs">
-                  <span className="h-1.5 w-5 rounded-full" style={{ backgroundColor: p.primary }} />
-                  <span className="absolute h-5 w-1.5 rounded-full" style={{ backgroundColor: p.primary }} />
-                </div>
-              </div>
-            </div>
-            <div className="grid grid-cols-2 gap-1.5">
-              <div className="flex items-center gap-1.5 rounded-md p-1.5" style={{ backgroundColor: p.surface }}>
-                <span className="h-4 w-4 rounded-full shrink-0" style={{ backgroundColor: p.primary, opacity: 0.28 }} />
-                <div className="flex-1 flex flex-col gap-1">
-                  <span className="h-1 w-full rounded-full" style={{ backgroundColor: p.inkMuted }} />
-                  <span className="h-1 w-2/3 rounded-full" style={{ backgroundColor: p.inkMuted }} />
-                </div>
-              </div>
-              <div className="flex items-center gap-1.5 rounded-md p-1.5" style={{ backgroundColor: p.surface }}>
-                <span className="h-4 w-4 rounded-full shrink-0" style={{ backgroundColor: p.primary, opacity: 0.28 }} />
-                <div className="flex-1 flex flex-col gap-1">
-                  <span className="h-1 w-full rounded-full" style={{ backgroundColor: p.inkMuted }} />
-                  <span className="h-1 w-2/3 rounded-full" style={{ backgroundColor: p.inkMuted }} />
-                </div>
-              </div>
-            </div>
-          </>
-        )}
-
-        {theme === 'agency' && (
-          <>
-            <div className="flex flex-1 flex-col justify-center gap-1.5 rounded-lg p-2.5" style={{ backgroundColor: p.surface }}>
-              <div className="h-1.5 w-8 rounded-full" style={{ backgroundColor: p.primary }} />
-              <div className="h-2.5 w-4/5 rounded-sm" style={{ backgroundColor: p.ink }} />
-              <div className="h-1.5 w-3/5 rounded-sm" style={{ backgroundColor: p.inkMuted }} />
-              <div className="mt-1 flex gap-1.5">
-                <span className="h-3.5 w-14 rounded-sm" style={{ backgroundColor: p.primary }} />
-                <span className="h-3.5 w-10 rounded-sm border" style={{ borderColor: p.primary, opacity: 0.5 }} />
-              </div>
-            </div>
-            <div className="grid grid-cols-3 gap-1.5">
-              {[0, 1, 2].map((i) => (
-                <div key={i} className="flex flex-col gap-1 rounded-md p-1.5" style={{ backgroundColor: p.secondary }}>
-                  <span className="h-1.5 w-4 rounded-full" style={{ backgroundColor: p.primary, opacity: 0.85 }} />
-                  <span className="h-1 w-full rounded-full" style={{ backgroundColor: p.inkMuted }} />
-                  <span className="h-1 w-2/3 rounded-full" style={{ backgroundColor: p.inkMuted }} />
-                </div>
-              ))}
-            </div>
-          </>
-        )}
-
-        {theme === 'restaurant' && (
-          <>
-            <div className="grid flex-1 grid-cols-12 items-center gap-2">
-              <div className="col-span-7 flex flex-col gap-1.5">
-                <div className="h-2.5 w-full rounded-sm" style={{ backgroundColor: p.ink }} />
-                <div className="h-2 w-3/4 rounded-sm" style={{ backgroundColor: p.primary }} />
-                <div className="h-1.5 w-4/5 rounded-sm" style={{ backgroundColor: p.inkMuted }} />
-                <div className="mt-1 h-4 w-16 rounded-full" style={{ backgroundColor: p.primary }} />
-              </div>
-              <div className="col-span-5 flex h-full items-center justify-center rounded-lg" style={{ backgroundColor: p.surface }}>
-                <div className="h-12 w-12 rounded-full border-4" style={{ borderColor: p.secondary, backgroundColor: p.primary, opacity: 0.88 }} />
-              </div>
-            </div>
-            <div className="grid grid-cols-3 gap-1.5">
-              {[0, 1, 2].map((i) => (
-                <div key={i} className="flex flex-col gap-1 rounded-md p-1.5" style={{ backgroundColor: p.surface }}>
-                  <span className="h-3 w-full rounded-sm" style={{ backgroundColor: p.secondary }} />
-                  <span className="h-1 w-2/3 rounded-full" style={{ backgroundColor: p.primary, opacity: 0.7 }} />
-                </div>
-              ))}
-            </div>
-          </>
-        )}
-
-        {theme === 'personal' && (
-          <>
-            <div className="flex flex-1 flex-col items-center justify-center gap-1.5 text-center">
-              <div className="h-9 w-9 rounded-full" style={{ backgroundColor: p.primary, opacity: 0.85 }} />
-              <div className="mt-0.5 h-2.5 w-24 rounded-sm" style={{ backgroundColor: p.ink }} />
-              <div className="h-1.5 w-32 rounded-sm" style={{ backgroundColor: p.inkMuted }} />
-              <div className="mt-1 flex gap-1.5">
-                <span className="h-3.5 w-14 rounded-full" style={{ backgroundColor: p.primary }} />
-                <span className="h-3.5 w-12 rounded-full" style={{ backgroundColor: p.secondary }} />
-              </div>
-            </div>
-            <div className="grid grid-cols-3 gap-1.5">
-              <div className="h-4 rounded-md" style={{ backgroundColor: p.surface }} />
-              <div className="h-4 rounded-md" style={{ backgroundColor: p.surface }} />
-              <div className="h-4 rounded-md" style={{ backgroundColor: p.surface }} />
-            </div>
-          </>
-        )}
-
-        {theme === 'coaching' && (
-          <>
-            <div className="grid flex-1 grid-cols-12 items-center gap-2 rounded-lg p-2" style={{ backgroundColor: p.surface }}>
-              <div className="col-span-8 flex flex-col gap-1.5">
-                <div className="h-2 w-10 rounded-full" style={{ backgroundColor: p.secondary }} />
-                <div className="h-2.5 w-full rounded-sm" style={{ backgroundColor: p.ink }} />
-                <div className="h-1.5 w-4/5 rounded-sm" style={{ backgroundColor: p.inkMuted }} />
-                <div className="mt-1 h-4 w-16 rounded-md" style={{ backgroundColor: p.primary }} />
-              </div>
-              <div className="col-span-4 flex flex-col gap-1">
-                <div className="h-5 rounded-md" style={{ backgroundColor: p.primary, opacity: 0.25 }} />
-                <div className="h-5 rounded-md" style={{ backgroundColor: p.secondary, opacity: 0.7 }} />
-              </div>
-            </div>
-            <div className="grid grid-cols-3 gap-1.5">
-              {[0, 1, 2].map((i) => (
-                <div key={i} className="h-6 rounded-md border" style={{ backgroundColor: '#FFFFFF', borderColor: i === 0 ? p.primary : 'rgba(21,128,61,0.18)' }} />
-              ))}
-            </div>
-          </>
+        {badgeText && (
+          <span className="absolute top-2.5 left-2.5 inline-flex items-center rounded-md border border-white/25 bg-[#070A09]/72 px-2 py-0.5 text-[10px] font-medium text-[#ECFDF5] shadow-sm backdrop-blur-md">
+            {badgeText}
+          </span>
         )}
       </div>
     </div>

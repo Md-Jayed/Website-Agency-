@@ -20,6 +20,8 @@ import { RestaurantApp } from './demos/restaurant/RestaurantApp';
 import { DemoPage } from './pages/DemoPage';
 import { HomePage } from './pages/HomePage';
 import { PortfolioPage } from './pages/PortfolioPage';
+// TEMPORARY ADMIN HELPER — DELETE src/admin/ AND THIS IMPORT/ROUTE BEFORE PUBLISHING TO PRODUCTION
+import { ImageGeneratorPage } from './admin/ImageGeneratorPage';
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
@@ -72,6 +74,8 @@ export default function App() {
             <Route path="/demo/personal/*" element={<PersonalApp />} />
             <Route path="/demo/coaching/*" element={<CoachingApp />} />
             <Route path="/demo/:slug" element={<DemoPage />} />
+            {/* TEMPORARY ADMIN HELPER — REMOVE BEFORE PUBLISHING TO PRODUCTION */}
+            <Route path="/admin/image-generator" element={<ImageGeneratorPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </BrowserRouter>

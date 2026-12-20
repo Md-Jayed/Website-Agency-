@@ -2,8 +2,9 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Minus, Plus, ShoppingBag, Trash2 } from 'lucide-react';
 import { useLanguage } from '../../../context/LanguageContext';
 import { useFashionCart } from '../FashionCartContext';
+import { DemoImage } from '../../../components/DemoImage';
+import { FASHION_PRODUCT_IMAGE_MAP } from '../../../data/demoImages';
 import { FashionLayout } from '../components/FashionLayout';
-import { GarmentVisual } from '../components/GarmentVisual';
 import {
   FASHION_COPY,
   FASHION_PRODUCTS,
@@ -70,11 +71,11 @@ export function FashionCart() {
                       to={`/demo/fashion/product/${product.slug}`}
                       className="h-24 w-20 shrink-0 overflow-hidden rounded-xl border border-[#141214]/8 sm:h-28 sm:w-24"
                     >
-                      <GarmentVisual
-                        kind={product.kind}
-                        backdrop={product.backdrop}
-                        colorHex={color.hex}
-                        accentHex={product.accent}
+                      <DemoImage
+                        imageKey={FASHION_PRODUCT_IMAGE_MAP[product.slug] ?? 'fashionProduct1'}
+                        alt={product.name[lang]}
+                        className="h-full w-full"
+                        placeholderClassName="from-[#F9F1F4] via-[#F2E3E8] to-[#E9D3DC]"
                       />
                     </Link>
 

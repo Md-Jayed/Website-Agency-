@@ -62,7 +62,11 @@ function PortfolioCard({
             prefersReducedMotion ? '' : 'group-hover:scale-[1.05]'
           }`}
         >
-          <DemoPreview theme={demo.theme} />
+          <DemoPreview
+            theme={demo.theme}
+            alt={demo.title[lang]}
+            badgeText={copy.sampleBadge}
+          />
         </div>
         <div
           aria-hidden="true"
@@ -73,23 +77,18 @@ function PortfolioCard({
       {/* Card Body */}
       <div className="flex flex-1 flex-col justify-between gap-4 p-5">
         <div>
-          {/* Sample Design badge + pages count as clean unboxed metadata */}
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span className="inline-flex items-center rounded-md border border-[#34D399]/30 bg-[#10B981]/10 px-2 py-0.5 font-medium text-[#34D399] whitespace-nowrap">
-              {copy.sampleBadge}
+            <span className="font-medium text-[#34D399] whitespace-nowrap">
+              {categoryLabel}
             </span>
             <span className="text-[#9EB0A6] tabular-nums whitespace-nowrap">
               {demo.pagesLabel[lang]}
             </span>
           </div>
 
-          <h3 className="mt-3 font-display text-lg font-semibold tracking-tight text-[#F2F6F4] leading-snug">
+          <h3 className="mt-2 font-display text-lg font-semibold tracking-tight text-[#F2F6F4] leading-snug">
             {demo.title[lang]}
           </h3>
-
-          <p className="mt-1 text-xs font-medium text-[#6E8177]">
-            {categoryLabel}
-          </p>
 
           <p className="mt-2.5 text-sm leading-relaxed text-[#9EB0A6]">
             {demo.description[lang]}

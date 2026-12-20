@@ -1,8 +1,9 @@
 import { motion, useReducedMotion } from 'framer-motion';
+import { DemoImage } from '../../../components/DemoImage';
+import { AGENCY_TEAM_IMAGE_MAP } from '../../../data/demoImages';
 import { useLanguage } from '../../../context/LanguageContext';
 import { AGENCY_COPY, AGENCY_TEAM } from '../agencyData';
 import { AgencyLayout } from '../components/AgencyLayout';
-import { AgencyTeamAvatar } from '../components/AgencyVisuals';
 
 export function AgencyAbout() {
   const { lang } = useLanguage();
@@ -132,7 +133,13 @@ export function AgencyAbout() {
                 {...reveal(idx * 0.05)}
                 className="overflow-hidden rounded-2xl border border-[#0B172A]/10 bg-white"
               >
-                <AgencyTeamAvatar initials={member.initials} tint={member.tint} />
+                <DemoImage
+                  imageKey={AGENCY_TEAM_IMAGE_MAP[member.id] ?? 'agencyTeam1'}
+                  alt={member.name[lang]}
+                  aspectClass="aspect-[4/3]"
+                  className="w-full border-b border-[#0B172A]/8"
+                  placeholderClassName="from-[#FFFFFF] via-[#F1F5F9] to-[#E2E8F0]"
+                />
                 <div className="p-5">
                   <h3 className="text-lg font-semibold text-[#0B172A]">
                     {member.name[lang]}

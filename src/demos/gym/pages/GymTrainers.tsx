@@ -1,7 +1,8 @@
 import { motion, useReducedMotion } from 'framer-motion';
+import { DemoImage } from '../../../components/DemoImage';
+import { GYM_TRAINER_IMAGE_KEYS } from '../../../data/demoImages';
 import { useLanguage } from '../../../context/LanguageContext';
 import { GymLayout } from '../components/GymLayout';
-import { TrainerAvatar } from '../components/GymVisuals';
 import { GYM_COPY, GYM_TRAINERS } from '../gymData';
 
 export function GymTrainers() {
@@ -43,7 +44,13 @@ export function GymTrainers() {
               }}
               className="flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#171A20] hover:border-[#FF5A1F]/45 transition-colors"
             >
-              <TrainerAvatar initials={trainer.initials} accent={trainer.accent} />
+              <DemoImage
+                imageKey={GYM_TRAINER_IMAGE_KEYS[idx % GYM_TRAINER_IMAGE_KEYS.length]}
+                alt={trainer.name[lang]}
+                aspectClass="aspect-[4/3]"
+                className="w-full border-b border-white/8"
+                placeholderClassName="from-[#232832] via-[#171A20] to-[#111318]"
+              />
               <div className="flex flex-1 flex-col p-6">
                 <h2 className={`${headingClass} text-2xl font-bold text-white`}>
                   {trainer.name[lang]}
