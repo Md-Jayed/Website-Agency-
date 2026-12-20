@@ -1,0 +1,6 @@
+{
+  "name": "Zairnex",
+  "description": "Websites, workflow automation, and digital growth engineering for modern businesses.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
