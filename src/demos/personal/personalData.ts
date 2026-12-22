@@ -233,8 +233,8 @@ export const PERSONAL_FAQS: PersonalFaqItem[] = [
       bn: 'এই পেজের দাম ও রিভিউগুলো কি আসল?',
     },
     answer: {
-      en: 'No. Every profile, price, sample result, and testimonial on this page is a fictional sample created by Zairnex.',
-      bn: 'না। এখানে থাকা নাম, দাম, কাজের নমুনা ও মতামত সবই জাইরনেক্সের তৈরি কাল্পনিক নমুনা।',
+      en: 'No. Every profile, price, sample result, and testimonial on this page is a fictional sample created by Zairasoft.',
+      bn: 'না। এখানে থাকা নাম, দাম, কাজের নমুনা ও মতামত সবই জাইরাসফটের তৈরি কাল্পনিক নমুনা।',
     },
   },
 ];
@@ -243,7 +243,7 @@ export const PERSONAL_COPY: Record<
   Language,
   {
     topBarLabel: string;
-    backToZairnex: string;
+    backToZairasoft: string;
     nav: { about: string; services: string; work: string; faq: string };
     bookBtn: string;
     hero: {
@@ -315,8 +315,8 @@ export const PERSONAL_COPY: Record<
   }
 > = {
   bn: {
-    topBarLabel: 'নমুনা ডিজাইন | Sample design by Zairnex',
-    backToZairnex: 'জাইরনেক্সে ফিরে যান',
+    topBarLabel: 'নমুনা ডিজাইন | Sample design by Zairasoft',
+    backToZairasoft: 'জাইরাসফটে ফিরে যান',
     nav: {
       about: 'পরিচয়',
       services: 'সেবা',
@@ -422,8 +422,8 @@ export const PERSONAL_COPY: Record<
   },
 
   en: {
-    topBarLabel: 'নমুনা ডিজাইন | Sample design by Zairnex',
-    backToZairnex: 'Back to Zairnex',
+    topBarLabel: 'নমুনা ডিজাইন | Sample design by Zairasoft',
+    backToZairasoft: 'Back to Zairasoft',
     nav: {
       about: 'About',
       services: 'Services',
@@ -523,7 +523,7 @@ export const PERSONAL_COPY: Record<
       tryAgain: 'Try Again',
     },
     footer: {
-      sampleNotice: 'Anik Chowdhury is a fictional sample personal brand by Zairnex.',
+      sampleNotice: 'Anik Chowdhury is a fictional sample personal brand by Zairasoft.',
       rights: 'Anik Chowdhury · Sample Design',
     },
   },

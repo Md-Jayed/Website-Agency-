@@ -285,7 +285,7 @@ export const AGENCY_COPY: Record<
   Language,
   {
     topBarLabel: string;
-    backToZairnex: string;
+    backToZairasoft: string;
     nav: {
       home: string;
       services: string;
@@ -393,8 +393,8 @@ export const AGENCY_COPY: Record<
   }
 > = {
   bn: {
-    topBarLabel: 'নমুনা ডিজাইন | Sample design by Zairnex',
-    backToZairnex: 'জাইরনেক্সে ফিরে যান',
+    topBarLabel: 'নমুনা ডিজাইন | Sample design by Zairasoft',
+    backToZairasoft: 'জাইরাসফটে ফিরে যান',
     nav: {
       home: 'হোম',
       services: 'সেবাসমূহ',
@@ -556,8 +556,8 @@ export const AGENCY_COPY: Record<
   },
 
   en: {
-    topBarLabel: 'নমুনা ডিজাইন | Sample design by Zairnex',
-    backToZairnex: 'Back to Zairnex',
+    topBarLabel: 'নমুনা ডিজাইন | Sample design by Zairasoft',
+    backToZairasoft: 'Back to Zairasoft',
     nav: {
       home: 'Home',
       services: 'Services',
@@ -640,7 +640,7 @@ export const AGENCY_COPY: Record<
     aboutPage: {
       kicker: 'About us',
       title: 'Clarity outperforms noise every single time',
-      subtitle: 'Ruprekha Studio is a fictional sample agency created by Zairnex.',
+      subtitle: 'Ruprekha Studio is a fictional sample agency created by Zairasoft.',
       storyKicker: 'Our story',
       storyTitle: 'Designed for growing teams that value restraint',
       storyBody: [
@@ -713,7 +713,7 @@ export const AGENCY_COPY: Record<
     footer: {
       tagline: 'A calm sample agency website built around clarity and modern craft.',
       sampleNotice:
-        'Ruprekha Studio is a fictional sample design by Zairnex. Not a real agency.',
+        'Ruprekha Studio is a fictional sample design by Zairasoft. Not a real agency.',
       rights: 'Ruprekha Studio · Sample Design',
     },
   },

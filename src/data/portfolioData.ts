@@ -1,5 +1,5 @@
 /**
- * Centralized portfolio demo list for Zairnex.
+ * Centralized portfolio demo list for Zairasoft.
  * Add, remove, or edit sample designs right here.
  * Every entry is strictly a sample design (never a client project).
  */
@@ -68,7 +68,7 @@ export const PORTFOLIO_COPY: Record<
     quoteCta: string;
     whatsappPrefill: string;
     demoTopBarLabel: string;
-    backToZairnex: string;
+    backToZairasoft: string;
     comingSoonTitle: string;
     comingSoonBody: string;
     backToPortfolio: string;
@@ -90,16 +90,16 @@ export const PORTFOLIO_COPY: Record<
     whatsappCta: 'WhatsApp Us',
     quoteCta: 'Get a Free Quote',
     whatsappPrefill:
-      "Hi Zairnex, I saw your sample work and I'm interested.",
-    demoTopBarLabel: 'Sample design by Zairnex',
-    backToZairnex: 'Back to Zairnex',
+      "Hi Zairasoft, I saw your sample work and I'm interested.",
+    demoTopBarLabel: 'Sample design by Zairasoft',
+    backToZairasoft: 'Back to Zairasoft',
     comingSoonTitle: 'This demo is coming soon',
     comingSoonBody:
       'We are getting this interactive sample ready. Message us if you want a site in this style for your business.',
     backToPortfolio: 'Back to Portfolio',
     askAboutDemo: 'Ask About This Design',
     demoWhatsappPrefill: (title) =>
-      `Hi Zairnex, I saw your "${title}" sample design and I'm interested.`,
+      `Hi Zairasoft, I saw your "${title}" sample design and I'm interested.`,
   },
   bn: {
     kicker: 'নমুনা কাজ',
@@ -115,16 +115,16 @@ export const PORTFOLIO_COPY: Record<
     whatsappCta: 'হোয়াটসঅ্যাপ করুন',
     quoteCta: 'ফ্রি কোটেশন নিন',
     whatsappPrefill:
-      'হাই জাইরনেক্স, আমি আপনাদের নমুনা কাজ দেখেছি এবং আগ্রহী।',
-    demoTopBarLabel: 'জাইরনেক্সের নমুনা ডিজাইন',
-    backToZairnex: 'জাইরনেক্সে ফিরে যান',
+      'হাই জাইরাসফট, আমি আপনাদের নমুনা কাজ দেখেছি এবং আগ্রহী।',
+    demoTopBarLabel: 'জাইরাসফটের নমুনা ডিজাইন',
+    backToZairasoft: 'জাইরাসফটে ফিরে যান',
     comingSoonTitle: 'এই ডেমোটি শীঘ্রই আসছে',
     comingSoonBody:
       'আমরা এই নমুনা ডেমোটি তৈরি করছি। আপনার ব্যবসার জন্য এই স্টাইলের ওয়েবসাইট চাইলে আমাদের মেসেজ করুন।',
     backToPortfolio: 'পোর্টফোলিওতে ফিরে যান',
     askAboutDemo: 'এই ডিজাইন নিয়ে কথা বলুন',
     demoWhatsappPrefill: (title) =>
-      `হাই জাইরনেক্স, আমি আপনাদের "${title}" নমুনা ডিজাইনটি দেখেছি এবং আগ্রহী।`,
+      `হাই জাইরাসফট, আমি আপনাদের "${title}" নমুনা ডিজাইনটি দেখেছি এবং আগ্রহী।`,
   },
 };
 

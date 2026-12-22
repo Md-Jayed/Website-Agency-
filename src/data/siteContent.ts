@@ -1,5 +1,5 @@
 /**
- * Centralized editable content for Zairnex (English & Bangla).
+ * Centralized editable content for Zairasoft (English & Bangla).
  * Update text, prices, email, and WhatsApp number right here.
  */
 
@@ -98,7 +98,7 @@ export interface LocalizedContent {
     customNote: string;
     customNoteCta: string;
   };
-  whyZairnex: {
+  whyZairasoft: {
     kicker: string;
     title: string;
     subtitle: string;
@@ -165,13 +165,13 @@ export interface LocalizedContent {
 }
 
 export const SITE_CONFIG = {
-  brandName: 'Zairnex',
+  brandName: 'Zairasoft',
   email: 'jayedmd112233@gmail.com',
   // Real WhatsApp / Phone number
   whatsappNumber: '8801854191009',
   phoneDisplay: '+880 1854-191009',
   phoneHref: '+8801854191009',
-  whatsappDirectMessage: "Hi Zairnex, I'm interested in your web services.",
+  whatsappDirectMessage: "Hi Zairasoft, I'm interested in your web services.",
   // Editable placeholders for the ৳500 "See your website first" demo offer
   demoOfferHours: 'PLACEHOLDER_HOURS',
   demoOfferPolicy: 'PLACEHOLDER_POLICY',
@@ -206,7 +206,7 @@ export const CONTENT: Record<Language, LocalizedContent> = {
       secondaryCta: 'See Prices',
       reassurance: 'Clear prices in Taka · Pay with bKash or bank · Help after launch',
       imageCaption: 'Clean websites & easy order automation built for real businesses',
-      imageAlt: 'Zairnex workspace with soft green lighting and modern workstation',
+      imageAlt: 'Zairasoft workspace with soft green lighting and modern workstation',
     },
     honestStrip: {
       ariaLabel: 'Our promises',
@@ -382,8 +382,8 @@ export const CONTENT: Record<Language, LocalizedContent> = {
       customNote: 'Need a chatbot or automation? Message us for a price that fits your work.',
       customNoteCta: 'Ask on WhatsApp',
     },
-    whyZairnex: {
-      kicker: 'Why Zairnex',
+    whyZairasoft: {
+      kicker: 'Why Zairasoft',
       title: 'Straightforward work you can count on',
       subtitle:
         'You get honest advice, clean work, and real help whenever you need it.',
@@ -505,11 +505,11 @@ export const CONTENT: Record<Language, LocalizedContent> = {
       closingNote: 'Built with care for growing businesses.',
     },
     whatsapp: {
-      ariaLabel: 'Chat with Zairnex on WhatsApp',
+      ariaLabel: 'Chat with Zairasoft on WhatsApp',
       prefill:
-        'Hi Zairnex, I want to know more about your website or automation service.',
+        'Hi Zairasoft, I want to know more about your website or automation service.',
       dynamicPrefill: (name, plan, message) =>
-        `Hi Zairnex, I'm ${name}. I'm interested in ${plan}. ${message}`,
+        `Hi Zairasoft, I'm ${name}. I'm interested in ${plan}. ${message}`,
     },
   },
 
@@ -534,7 +534,7 @@ export const CONTENT: Record<Language, LocalizedContent> = {
       secondaryCta: 'দাম দেখুন',
       reassurance: 'টাকায় সহজ প্যাকেজ · বিকাশ বা ব্যাংকে পেমেন্ট · লঞ্চের পরও সাপোর্ট',
       imageCaption: 'পরিষ্কার ওয়েবসাইট আর ঝামেলাহীন অর্ডার সিস্টেম',
-      imageAlt: 'জাইরনেক্স ওয়ার্কস্পেসের আধুনিক ডিজাইন',
+      imageAlt: 'জাইরাসফট ওয়ার্কস্পেসের আধুনিক ডিজাইন',
     },
     honestStrip: {
       ariaLabel: 'আমাদের কথা',
@@ -710,8 +710,8 @@ export const CONTENT: Record<Language, LocalizedContent> = {
       customNote: 'চ্যাটবট বা অটোমেশন লাগবে? আপনার কাজ অনুযায়ী দাম জানতে আমাদের মেসেজ করুন।',
       customNoteCta: 'হোয়াটসঅ্যাপে জিজ্ঞাসা করুন',
     },
-    whyZairnex: {
-      kicker: 'কেন জাইরনেক্স',
+    whyZairasoft: {
+      kicker: 'কেন জাইরাসফট',
       title: 'সৎ ও নির্ভরযোগ্য কাজ',
       subtitle: 'আমরা বড় বড় কথা বলি না—সময়মতো ভালো কাজ বুঝিয়ে দিই আর প্রয়োজনে পাশে থাকি।',
       points: [
@@ -830,11 +830,11 @@ export const CONTENT: Record<Language, LocalizedContent> = {
       closingNote: 'আপনার ব্যবসার জন্য যত্ন নিয়ে তৈরি।',
     },
     whatsapp: {
-      ariaLabel: 'হোয়াটসঅ্যাপে জাইরনেক্সের সাথে কথা বলুন',
+      ariaLabel: 'হোয়াটসঅ্যাপে জাইরাসফটের সাথে কথা বলুন',
       prefill:
-        'হাই জাইরনেক্স, আমি ওয়েবসাইট বা অটোমেশন সার্ভিস সম্পর্কে জানতে চাই।',
+        'হাই জাইরাসফট, আমি ওয়েবসাইট বা অটোমেশন সার্ভিস সম্পর্কে জানতে চাই।',
       dynamicPrefill: (name, plan, message) =>
-        `হাই জাইরনেক্স, আমি ${name}। আমি "${plan}" নিয়ে কথা বলতে চাই। ${message}`,
+        `হাই জাইরাসফট, আমি ${name}। আমি "${plan}" নিয়ে কথা বলতে চাই। ${message}`,
     },
   },
 };

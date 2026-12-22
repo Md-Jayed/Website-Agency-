@@ -42,7 +42,7 @@ export const HONEY_COPY: Record<
   Language,
   {
     topBarLabel: string;
-    backToZairnex: string;
+    backToZairasoft: string;
     orderNow: string;
     hero: {
       kicker: string;
@@ -122,8 +122,8 @@ export const HONEY_COPY: Record<
   }
 > = {
   bn: {
-    topBarLabel: 'নমুনা ডিজাইন | Sample design by Zairnex',
-    backToZairnex: 'জাইরনেক্সে ফিরে যান',
+    topBarLabel: 'নমুনা ডিজাইন | Sample design by Zairasoft',
+    backToZairasoft: 'জাইরাসফটে ফিরে যান',
     orderNow: 'অর্ডার করুন',
     hero: {
       kicker: 'খাঁটি স্বাদ · চিনি ছাড়া',
@@ -287,13 +287,13 @@ export const HONEY_COPY: Record<
     },
     whatsapp: {
       label: 'হোয়াটসঅ্যাপে জিজ্ঞাসা করুন',
-      prefill: 'হাই জাইরনেক্স, আমি মধুর দোকানের নমুনা পেজটি দেখেছি।',
+      prefill: 'হাই জাইরাসফট, আমি মধুর দোকানের নমুনা পেজটি দেখেছি।',
     },
   },
 
   en: {
-    topBarLabel: 'নমুনা ডিজাইন | Sample design by Zairnex',
-    backToZairnex: 'Back to Zairnex',
+    topBarLabel: 'নমুনা ডিজাইন | Sample design by Zairasoft',
+    backToZairasoft: 'Back to Zairasoft',
     orderNow: 'Order Now',
     hero: {
       kicker: 'Pure taste · No sugar added',
@@ -452,12 +452,12 @@ export const HONEY_COPY: Record<
       successAgain: 'Try Again',
     },
     footer: {
-      note: 'Bonofota is a fictional sample brand by Zairnex. Not a real product or location.',
+      note: 'Bonofota is a fictional sample brand by Zairasoft. Not a real product or location.',
       rights: 'Bonofota · Sample Design',
     },
     whatsapp: {
       label: 'Ask on WhatsApp',
-      prefill: 'Hi Zairnex, I saw your honey shop sample landing page.',
+      prefill: 'Hi Zairasoft, I saw your honey shop sample landing page.',
     },
   },
 };

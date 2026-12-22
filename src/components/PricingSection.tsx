@@ -95,8 +95,8 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
   const copy = CONTENT[lang].pricing;
   const whatsappCustomUrl = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
     lang === 'en'
-      ? 'Hi Zairnex, I need a chatbot or automation for my business.'
-      : 'হাই জাইরনেক্স, আমার ব্যবসার জন্য চ্যাটবট বা অটোমেশন সম্পর্কে জানতে চাই।'
+      ? 'Hi Zairasoft, I need a chatbot or automation for my business.'
+      : 'হাই জাইরাসফট, আমার ব্যবসার জন্য চ্যাটবট বা অটোমেশন সম্পর্কে জানতে চাই।'
   )}`;
 
   return (

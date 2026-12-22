@@ -110,7 +110,7 @@ export function HoneyApp() {
             : "'DM Sans', 'Hind Siliguri', system-ui, sans-serif",
       }}
     >
-      {/* Thin persistent Zairnex sample design top bar */}
+      {/* Thin persistent Zairasoft sample design top bar */}
       <div className="sticky top-0 z-[60] bg-[#241307] text-[#F9EBD0] border-b border-white/10">
         <div className="mx-auto flex h-9 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
           <span className="truncate text-[11px] font-medium tracking-wide">
@@ -121,7 +121,7 @@ export function HoneyApp() {
             className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#F5C451] hover:text-white transition-colors whitespace-nowrap shrink-0"
           >
             <ArrowLeft className="h-3 w-3" aria-hidden="true" />
-            <span>{copy.backToZairnex}</span>
+            <span>{copy.backToZairasoft}</span>
           </Link>
         </div>
       </div>

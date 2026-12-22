@@ -157,7 +157,7 @@ export const CLINIC_COPY: Record<
   Language,
   {
     topBarLabel: string;
-    backToZairnex: string;
+    backToZairasoft: string;
     nav: { home: string; services: string; doctors: string; appointment: string };
     bookBtn: string;
     hero: {
@@ -240,8 +240,8 @@ export const CLINIC_COPY: Record<
   }
 > = {
   bn: {
-    topBarLabel: 'নমুনা ডিজাইন | Sample design by Zairnex',
-    backToZairnex: 'জাইরনেক্সে ফিরে যান',
+    topBarLabel: 'নমুনা ডিজাইন | Sample design by Zairasoft',
+    backToZairasoft: 'জাইরাসফটে ফিরে যান',
     nav: {
       home: 'হোম',
       services: 'সেবাসমূহ',
@@ -362,8 +362,8 @@ export const CLINIC_COPY: Record<
   },
 
   en: {
-    topBarLabel: 'নমুনা ডিজাইন | Sample design by Zairnex',
-    backToZairnex: 'Back to Zairnex',
+    topBarLabel: 'নমুনা ডিজাইন | Sample design by Zairasoft',
+    backToZairasoft: 'Back to Zairasoft',
     nav: {
       home: 'Home',
       services: 'Services',
@@ -478,7 +478,7 @@ export const CLINIC_COPY: Record<
     footer: {
       tagline: 'Clean sample clinic website focused on clear information and easy booking.',
       sampleNotice:
-        'Swosti Care is a fictional sample clinic by Zairnex. Not a real clinic or location.',
+        'Swosti Care is a fictional sample clinic by Zairasoft. Not a real clinic or location.',
       rights: 'Swosti Care · Sample Design',
     },
   },

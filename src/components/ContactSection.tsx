@@ -347,7 +347,7 @@ export function ContactSection({
   const displayWantsDemo = submittedSnapshot?.wantsDemo ?? wantsDemo;
 
   const demoWhatsappUrl = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
-    `Hi Zairnex, I paid ৳500 for my website demo. My name is ${displayName.trim() || ''}`.trim()
+    `Hi Zairasoft, I paid ৳500 for my website demo. My name is ${displayName.trim() || ''}`.trim()
   )}`;
 
   const whatsappUrl = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(

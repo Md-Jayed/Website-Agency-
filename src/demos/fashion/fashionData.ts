@@ -485,7 +485,7 @@ export const FASHION_COPY: Record<
   Language,
   {
     topBarLabel: string;
-    backToZairnex: string;
+    backToZairasoft: string;
     nav: { home: string; shop: string; cart: string };
     offersStrip: string;
     hero: {
@@ -586,7 +586,7 @@ export const FASHION_COPY: Record<
       paymentLabel: string;
       totalLabel: string;
       backToShop: string;
-      backToZairnex: string;
+      backToZairasoft: string;
     };
     footer: {
       linksHeading: string;
@@ -596,8 +596,8 @@ export const FASHION_COPY: Record<
   }
 > = {
   bn: {
-    topBarLabel: 'নমুনা ডিজাইন | Sample design by Zairnex',
-    backToZairnex: 'জাইরনেক্সে ফিরে যান',
+    topBarLabel: 'নমুনা ডিজাইন | Sample design by Zairasoft',
+    backToZairasoft: 'জাইরাসফটে ফিরে যান',
     nav: {
       home: 'হোম',
       shop: 'সব পোশাক',
@@ -715,19 +715,19 @@ export const FASHION_COPY: Record<
       paymentLabel: 'পেমেন্ট মাধ্যম',
       totalLabel: 'মোট হিসাব',
       backToShop: 'শপে ফিরে যান',
-      backToZairnex: 'জাইরনেক্সে ফিরে যান',
+      backToZairasoft: 'জাইরাসফটে ফিরে যান',
     },
     footer: {
       linksHeading: 'পেজসমূহ',
       sampleNotice:
-        'এটি জাইরনেক্সের একটি কাল্পনিক নমুনা ফ্যাশন স্টোর। কোনো আসল ব্র্যান্ড বা ঠিকানা নয়।',
+        'এটি জাইরাসফটের একটি কাল্পনিক নমুনা ফ্যাশন স্টোর। কোনো আসল ব্র্যান্ড বা ঠিকানা নয়।',
       rights: 'সুতাকথন (নমুনা ডিজাইন)',
     },
   },
 
   en: {
-    topBarLabel: 'নমুনা ডিজাইন | Sample design by Zairnex',
-    backToZairnex: 'Back to Zairnex',
+    topBarLabel: 'নমুনা ডিজাইন | Sample design by Zairasoft',
+    backToZairasoft: 'Back to Zairasoft',
     nav: {
       home: 'Home',
       shop: 'Shop',
@@ -753,7 +753,7 @@ export const FASHION_COPY: Record<
       noteKicker: 'Simple shopping',
       noteTitle: 'Clear Taka prices and an easy checkout flow',
       noteBody:
-        'This is a sample e-commerce design built by Zairnex. For your business, we can build a real store like this with bKash, Nagad and Cash on Delivery.',
+        'This is a sample e-commerce design built by Zairasoft. For your business, we can build a real store like this with bKash, Nagad and Cash on Delivery.',
     },
     shop: {
       kicker: 'All products',
@@ -845,12 +845,12 @@ export const FASHION_COPY: Record<
       paymentLabel: 'Payment method',
       totalLabel: 'Total',
       backToShop: 'Back to Shop',
-      backToZairnex: 'Back to Zairnex',
+      backToZairasoft: 'Back to Zairasoft',
     },
     footer: {
       linksHeading: 'Explore',
       sampleNotice:
-        'Fictional sample fashion store by Zairnex. Not a real brand or location.',
+        'Fictional sample fashion store by Zairasoft. Not a real brand or location.',
       rights: 'Sutakothon (Sample Design)',
     },
   },

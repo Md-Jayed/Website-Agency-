@@ -167,7 +167,7 @@ export function HeroAnimatedScene() {
         />
       </svg>
 
-      {/* Soft Zairnex green (#006A4E) and red (#F42A41) glows */}
+      {/* Soft Zairasoft green (#006A4E) and red (#F42A41) glows */}
       <motion.div
         aria-hidden="true"
         animate={

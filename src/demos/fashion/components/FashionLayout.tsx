@@ -72,7 +72,7 @@ export function FashionLayout({ children }: { children: ReactNode }) {
             : "'DM Sans', 'Hind Siliguri', system-ui, sans-serif",
       }}
     >
-      {/* Thin persistent Zairnex sample design top bar */}
+      {/* Thin persistent Zairasoft sample design top bar */}
       <div className="sticky top-0 z-[60] border-b border-white/10 bg-[#141214] text-[#F5EDF0]">
         <div className="mx-auto flex h-9 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
           <span className="truncate text-[11px] font-medium tracking-wide text-[#E8DCE0]">
@@ -83,7 +83,7 @@ export function FashionLayout({ children }: { children: ReactNode }) {
             className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#F3B6CA] hover:text-white transition-colors whitespace-nowrap shrink-0"
           >
             <ArrowLeft className="h-3 w-3" aria-hidden="true" />
-            <span>{copy.backToZairnex}</span>
+            <span>{copy.backToZairasoft}</span>
           </Link>
         </div>
       </div>
@@ -221,7 +221,7 @@ export function FashionLayout({ children }: { children: ReactNode }) {
                   className="inline-flex items-center gap-2 text-xs font-medium text-[#5C5356] hover:text-[#141214]"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" />
-                  <span>{copy.backToZairnex}</span>
+                  <span>{copy.backToZairasoft}</span>
                 </Link>
               </div>
             </motion.aside>
@@ -260,7 +260,7 @@ export function FashionLayout({ children }: { children: ReactNode }) {
                   </Link>
                 ))}
                 <Link to="/" className="hover:text-[#F3B6CA] transition-colors">
-                  {copy.backToZairnex}
+                  {copy.backToZairasoft}
                 </Link>
               </div>
             </div>

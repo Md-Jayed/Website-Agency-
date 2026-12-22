@@ -1,5 +1,5 @@
 /**
- * Central image registry for all 8 Zairnex demo websites and portfolio cards.
+ * Central image registry for all 8 Zairasoft demo websites and portfolio cards.
  *
  * HOW TO SWAP ANY IMAGE:
  * Replace any local path ("/demo-images/...") with another local file path

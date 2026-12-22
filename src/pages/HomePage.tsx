@@ -10,7 +10,7 @@ import { ProcessSection } from '../components/ProcessSection';
 import { ServicesSection } from '../components/ServicesSection';
 import { StatsStrip } from '../components/StatsStrip';
 import { WhatsAppButton } from '../components/WhatsAppButton';
-import { WhyZairnexSection } from '../components/WhyZairnexSection';
+import { WhyZairasoftSection } from '../components/WhyZairasoftSection';
 
 interface HomePageProps {
   selectedPlanId: string;
@@ -40,7 +40,7 @@ export function HomePage({
         <DemoOfferSection onRequestDemo={handleRequestDemo} />
         <ProcessSection />
         <PricingSection onSelectPlan={onSelectPlan} />
-        <WhyZairnexSection />
+        <WhyZairasoftSection />
         <FaqSection />
         <ContactSection
           selectedPlanId={selectedPlanId}

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 
 /**
- * Short, elegant Zairnex logo intro on initial page load (< 1.3s total).
+ * Short, elegant Zairasoft logo intro on initial page load (< 1.3s total).
  * Skipped automatically when the user prefers reduced motion.
  */
 export function LogoIntro() {
@@ -30,7 +30,7 @@ export function LogoIntro() {
     <AnimatePresence>
       {visible && (
         <motion.div
-          key="zairnex-intro"
+          key="zairasoft-intro"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, transition: { duration: 0.35, ease: [0.16, 1, 0.3, 1] } }}
           className="fixed inset-0 z-[100] flex items-center justify-center bg-[#070A09] pointer-events-none"
@@ -74,7 +74,7 @@ export function LogoIntro() {
               transition={{ duration: 0.42, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
               className="font-display text-lg font-semibold tracking-tight text-[#F2F6F4]"
             >
-              Zairnex
+              Zairasoft
             </motion.span>
           </div>
         </motion.div>

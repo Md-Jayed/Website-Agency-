@@ -49,7 +49,7 @@ export function DemoPage() {
             className="inline-flex items-center gap-1.5 rounded-md border border-white/12 bg-white/[0.04] px-3 py-1 text-xs font-medium text-[#F2F6F4] hover:border-[#34D399]/50 hover:text-[#34D399] transition-colors whitespace-nowrap shrink-0"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{copy.backToZairnex}</span>
+            <span>{copy.backToZairasoft}</span>
           </Link>
         </div>
       </header>

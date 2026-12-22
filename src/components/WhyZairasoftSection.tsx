@@ -2,13 +2,13 @@ import { useLanguage } from '../context/LanguageContext';
 import { CONTENT } from '../data/siteContent';
 import { Reveal, SectionHeading } from './Reveal';
 
-export function WhyZairnexSection() {
+export function WhyZairasoftSection() {
   const { lang } = useLanguage();
-  const copy = CONTENT[lang].whyZairnex;
+  const copy = CONTENT[lang].whyZairasoft;
 
   return (
     <section
-      id="why-zairnex"
+      id="why-zairasoft"
       className="border-t border-white/8 bg-[#0A0E0C]/50 py-20 sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-10">

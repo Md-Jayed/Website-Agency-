@@ -93,7 +93,7 @@ export function FashionSuccess() {
               className="inline-flex items-center gap-1.5 rounded-full border border-[#141214]/15 bg-white px-5 py-2.5 text-sm font-medium text-[#141214] hover:border-[#9F3A5E]/50 transition-colors"
             >
               <ArrowLeft className="h-4 w-4" />
-              <span>{copy.backToZairnex}</span>
+              <span>{copy.backToZairasoft}</span>
             </Link>
           </div>
         </motion.div>

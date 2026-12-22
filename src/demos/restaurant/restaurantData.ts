@@ -336,7 +336,7 @@ export const RESTAURANT_COPY: Record<
   Language,
   {
     topBarLabel: string;
-    backToZairnex: string;
+    backToZairasoft: string;
     nav: { home: string; menu: string; contact: string };
     orderBtn: string;
     hero: {
@@ -395,8 +395,8 @@ export const RESTAURANT_COPY: Record<
   }
 > = {
   bn: {
-    topBarLabel: 'নমুনা ডিজাইন | Sample design by Zairnex',
-    backToZairnex: 'জাইরনেক্সে ফিরে যান',
+    topBarLabel: 'নমুনা ডিজাইন | Sample design by Zairasoft',
+    backToZairasoft: 'জাইরাসফটে ফিরে যান',
     nav: {
       home: 'হোম',
       menu: 'মেনু',
@@ -487,8 +487,8 @@ export const RESTAURANT_COPY: Record<
   },
 
   en: {
-    topBarLabel: 'নমুনা ডিজাইন | Sample design by Zairnex',
-    backToZairnex: 'Back to Zairnex',
+    topBarLabel: 'নমুনা ডিজাইন | Sample design by Zairasoft',
+    backToZairasoft: 'Back to Zairasoft',
     nav: {
       home: 'Home',
       menu: 'Menu',
@@ -572,7 +572,7 @@ export const RESTAURANT_COPY: Record<
     footer: {
       tagline: 'Warm, friendly sample cloud kitchen website built around quick WhatsApp ordering.',
       sampleNotice:
-        'Chular Swad is a fictional sample design by Zairnex. Not a real restaurant.',
+        'Chular Swad is a fictional sample design by Zairasoft. Not a real restaurant.',
       rights: 'Chular Swad · Sample Design',
     },
     whatsappGeneralMsg: 'Hello! I would like to place an order from the Chular Swad sample menu.',

@@ -6,7 +6,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { CONTENT, SITE_CONFIG } from '../data/siteContent';
 import { LogoMark } from './LogoMark';
 
-const DEMO_BAR_DISMISSED_KEY = 'zairnex_demo_bar_dismissed';
+const DEMO_BAR_DISMISSED_KEY = 'zairasoft_demo_bar_dismissed';
 
 interface NavbarProps {
   onRequestDemo?: () => void;

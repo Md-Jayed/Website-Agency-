@@ -232,7 +232,7 @@ export const GYM_COPY: Record<
   Language,
   {
     topBarLabel: string;
-    backToZairnex: string;
+    backToZairasoft: string;
     nav: { home: string; plans: string; trainers: string; contact: string };
     joinNow: string;
     hero: {
@@ -319,8 +319,8 @@ export const GYM_COPY: Record<
   }
 > = {
   bn: {
-    topBarLabel: 'নমুনা ডিজাইন | Sample design by Zairnex',
-    backToZairnex: 'জাইরনেক্সে ফিরে যান',
+    topBarLabel: 'নমুনা ডিজাইন | Sample design by Zairasoft',
+    backToZairasoft: 'জাইরাসফটে ফিরে যান',
     nav: {
       home: 'হোম',
       plans: 'প্ল্যান',
@@ -431,7 +431,7 @@ export const GYM_COPY: Record<
       ],
       whatsappLabel: 'হোয়াটসঅ্যাপ',
       whatsappTitle: 'হোয়াটসঅ্যাপে জিজ্ঞাসা করুন',
-      whatsappPrefill: 'হাই জাইরনেক্স, আমি জিমের নমুনা ওয়েবসাইটটি দেখেছি।',
+      whatsappPrefill: 'হাই জাইরাসফট, আমি জিমের নমুনা ওয়েবসাইটটি দেখেছি।',
     },
     footer: {
       tagline: 'সহজ রুটিন আর নিয়মিত ট্রেনিংয়ের জন্য আধুনিক জিম নমুনা ডিজাইন।',
@@ -442,8 +442,8 @@ export const GYM_COPY: Record<
   },
 
   en: {
-    topBarLabel: 'নমুনা ডিজাইন | Sample design by Zairnex',
-    backToZairnex: 'Back to Zairnex',
+    topBarLabel: 'নমুনা ডিজাইন | Sample design by Zairasoft',
+    backToZairasoft: 'Back to Zairasoft',
     nav: {
       home: 'Home',
       plans: 'Plans',
@@ -554,12 +554,12 @@ export const GYM_COPY: Record<
       ],
       whatsappLabel: 'WhatsApp',
       whatsappTitle: 'Message on WhatsApp',
-      whatsappPrefill: 'Hi Zairnex, I saw your gym sample website.',
+      whatsappPrefill: 'Hi Zairasoft, I saw your gym sample website.',
     },
     footer: {
       tagline: 'Sample modern gym design focused on simple routines and steady training.',
       sampleNotice:
-        'Dom Fitness is a fictional sample gym by Zairnex. Not a real brand or location.',
+        'Dom Fitness is a fictional sample gym by Zairasoft. Not a real brand or location.',
       rights: 'Dom Fitness · Sample Design',
     },
   },

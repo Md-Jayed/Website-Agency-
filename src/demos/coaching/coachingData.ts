@@ -172,7 +172,7 @@ export const COACHING_COPY: Record<
   Language,
   {
     topBarLabel: string;
-    backToZairnex: string;
+    backToZairasoft: string;
     nav: { home: string; courses: string; teachers: string; admission: string };
     applyBtn: string;
     hero: {
@@ -253,8 +253,8 @@ export const COACHING_COPY: Record<
   }
 > = {
   bn: {
-    topBarLabel: 'নমুনা ডিজাইন | Sample design by Zairnex',
-    backToZairnex: 'জাইরনেক্সে ফিরে যান',
+    topBarLabel: 'নমুনা ডিজাইন | Sample design by Zairasoft',
+    backToZairasoft: 'জাইরাসফটে ফিরে যান',
     nav: {
       home: 'হোম',
       courses: 'কোর্সসমূহ',
@@ -399,8 +399,8 @@ export const COACHING_COPY: Record<
   },
 
   en: {
-    topBarLabel: 'নমুনা ডিজাইন | Sample design by Zairnex',
-    backToZairnex: 'Back to Zairnex',
+    topBarLabel: 'নমুনা ডিজাইন | Sample design by Zairasoft',
+    backToZairasoft: 'Back to Zairasoft',
     nav: {
       home: 'Home',
       courses: 'Courses',
@@ -540,7 +540,7 @@ export const COACHING_COPY: Record<
     footer: {
       tagline: 'Friendly, modern sample coaching center website designed for clarity.',
       sampleNotice:
-        'Alo Pathshala is a fictional sample design by Zairnex. Not a real institution.',
+        'Alo Pathshala is a fictional sample design by Zairasoft. Not a real institution.',
       rights: 'Alo Pathshala · Sample Design',
     },
   },
